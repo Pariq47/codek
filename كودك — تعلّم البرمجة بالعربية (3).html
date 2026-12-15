@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كودك — تعلّم البرمجة بالعربية</title>
+<meta name="claude:search" content="كودك (codek) منصة عربية مجانية لتعليم البرمجة للمبتدئين. تبدأ بقسم أساسيات البرمجة (المتغيرات والشروط والحلقات والدوال) بدروس تفاعلية ونقاط تفتح الدروس التالية، وقاموس مصطلحات بالعربية والإنجليزية. بتصميم مستوحى من الزخرفة الهندسية الإسلامية. شبيه بمنصات مثل Codédex.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{--bg:#eaf3ff;--card:#ffffff;--ink:#16204d;--mut:#51608f;--pri:#2563d6;--gold:#b07800;--line:#b5c9ef;--ok:#157a3d;--bad:#b3261e;--on:#fff;--sk1:#6fb9ff;--sk2:#aee0ff;--sk3:#e6f6ff;--m1:#8fb0e0;--m2:#5f8fc6;--m3:#3f9d5b;--g1:#5cbc60;--g2:#3e944b;--mud:#c79a6b;--mud2:#a47a4d;--lf:#2f8f57;--cl:#fff;--orb:#ffe066;--star:transparent;--win:#6b4a2f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b2a;--card:#13164a;--ink:#e9ebff;--mut:#a3a8dd;--pri:#6db4ff;--gold:#ffd23f;--line:#2b3280;--ok:#6bffa5;--bad:#ff7a9a;--on:#0a0b2a;--acc:#c3a2ff;--sk1:#0a0b2e;--sk2:#14174f;--sk3:#242a73;--m1:#2f3a8f;--m2:#222a6e;--m3:#17315a;--g1:#1f6b4f;--g2:#14503c;--mud:#6b5a8a;--mud2:#524473;--lf:#1f8a63;--cl:#3b4290;--orb:#fff3b0;--star:#fff;--win:#ffd23f}}
+:root[data-theme="dark"]{--bg:#0a0b2a;--card:#13164a;--ink:#e9ebff;--mut:#a3a8dd;--pri:#6db4ff;--gold:#ffd23f;--line:#2b3280;--ok:#6bffa5;--bad:#ff7a9a;--on:#0a0b2a;--acc:#c3a2ff;--sk1:#0a0b2e;--sk2:#14174f;--sk3:#242a73;--m1:#2f3a8f;--m2:#222a6e;--m3:#17315a;--g1:#1f6b4f;--g2:#14503c;--mud:#6b5a8a;--mud2:#524473;--lf:#1f8a63;--cl:#3b4290;--orb:#fff3b0;--star:#fff;--win:#ffd23f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Tajawal,Tahoma,sans-serif}
+h1,h2,h3,.kufi{font-family:"Reem Kufi",Tajawal,Tahoma,sans-serif;font-weight:700;line-height:1.4;margin:0}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;text-decoration:none;color:var(--gold)}
+.logo small{font:500 13px Tajawal;color:var(--mut);margin-inline-start:6px}
+nav{display:flex;gap:14px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--mut)}
+.pts{background:var(--pri);color:var(--on);border-radius:99px;padding:2px 12px;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+.hero{position:relative;text-align:center;padding:34px 10px 26px;overflow:hidden}
+.pat{position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23a8761a' stroke-width='1.2'%3E%3Crect x='14' y='14' width='32' height='32'/%3E%3Crect x='14' y='14' width='32' height='32' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.star{width:150px;height:150px;color:var(--gold)}
+.star path{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s ease-out forwards}
+.star path+path{animation-delay:.6s;color:var(--pri)}
+.star g{transform-origin:50% 50%;animation:spin 80s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero p{color:var(--mut);max-width:480px;margin:0 auto}
+h2{font-size:24px;margin:34px 0 12px}
+.lessons{display:grid;gap:12px}
+.ls{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px 14px 14px 4px;padding:14px 16px;text-decoration:none}
+.ls:hover{border-color:var(--pri)}
+.ls .ic{flex:none;width:46px;height:46px;display:grid;place-items:center;font-size:22px;color:var(--gold);border:1.5px solid var(--gold);transform:rotate(45deg);border-radius:6px}
+.ls .ic span{transform:rotate(-45deg)}
+.ls b{display:block}.ls small{color:var(--mut)}
+.ls.lock{opacity:.6;pointer-events:none}.ls.done .ic{background:var(--gold);color:var(--on)}
+.ls.open{animation:gate .9s ease-out}
+@keyframes gate{from{box-shadow:0 0 0 0 var(--gold)}to{box-shadow:0 0 0 18px transparent}}
+.soon{display:flex;gap:10px;flex-wrap:wrap}.soon span{border:1.5px dashed var(--line);border-radius:99px;padding:2px 14px;color:var(--mut);font-size:15px}
+.t{display:inline-flex;gap:5px;align-items:baseline;background:color-mix(in srgb,var(--pri) 14%,transparent);border-radius:6px;padding:0 7px;white-space:nowrap}
+.t i{font:500 .82em Tajawal;color:var(--mut);direction:ltr}
+.step{margin:26px 0}.step h3{font-size:20px;color:var(--gold);margin-bottom:6px}
+pre{direction:ltr;text-align:left;background:var(--card);border:1.5px solid var(--line);border-inline-start:4px solid var(--pri);border-radius:8px;padding:12px 14px;margin:10px 0;overflow-x:auto;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}
+pre .hl{background:color-mix(in srgb,var(--gold) 30%,transparent);display:block}
+.w{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:2px;font-size:14px;color:var(--mut)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;width:150px}
+input[type=range]{width:100%;padding:0}
+.btn{font:700 16px Tajawal;background:var(--pri);color:var(--on);border:0;border-radius:99px;padding:8px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bx{display:inline-grid;justify-items:center;min-width:110px;border:2px solid var(--gold);border-radius:6px 6px 14px 14px;padding:8px 18px;margin:12px 0;animation:pop .35s ease-out}
+.bx small{color:var(--gold)}.bx strong{font-size:24px;direction:ltr}
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+.stars{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;font-size:26px;color:var(--gold)}
+.opt{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.no{border-color:var(--bad)}
+.fb{margin:8px 0;font-weight:500}
+.toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;background:var(--gold);color:var(--on);font-weight:700;border-radius:99px;padding:6px 20px;animation:pop .3s}
+.g{display:grid;gap:8px;margin-top:10px}.g div{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px}
+.g p{margin:0;color:var(--mut);font-size:15px;line-height:1.7}
+.band{height:14px;opacity:.6;border-bottom:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1l6 6-6 6-6-6z' fill='none' stroke='%23a8761a' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center}
+.hero{margin-top:12px;padding-top:58px;border:2px solid var(--gold);border-radius:240px 240px 16px 16px;box-shadow:0 0 0 6px var(--bg),0 0 0 7.5px var(--line)}
+h2::before{content:"✦";color:var(--gold);margin-inline-end:10px;font-size:.7em}
+.prog{display:grid;gap:6px;margin:24px 0 0}.rk{font-weight:700}.rk b{color:var(--gold)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--gold));border-radius:99px;transition:width .8s}
+main{counter-reset:s}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;margin-inline-end:10px;border:1.5px solid var(--gold);border-radius:50%;font-size:15px}
+.cart{text-align:center;border:2px solid var(--gold);border-radius:120px 120px 12px 12px;padding:28px 14px 14px;margin:6px 0 8px;font-size:30px}
+.ln{display:block;width:100%;direction:ltr;text-align:left;font:15px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:none;border:0;border-radius:6px;padding:2px 10px;cursor:pointer}
+.ln:hover{background:color-mix(in srgb,var(--gold) 22%,transparent)}.ln.ok{background:color-mix(in srgb,var(--ok) 25%,transparent)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 18px 34px;border-top:1px solid var(--line)}
+::selection{background:var(--gold);color:var(--on)}
+body{background-image:radial-gradient(ellipse at 50% -8%,color-mix(in srgb,var(--pri) 16%,transparent),transparent 55%);background-repeat:no-repeat}
+body,header,.ls,.w,pre,input,select,.opt,.g div,.tg{transition:background-color .35s,color .35s,border-color .35s,transform .2s,box-shadow .2s}
+header{background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(8px)}
+nav{gap:10px}
+.tg{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);color:var(--gold);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.tg:hover{transform:rotate(25deg) scale(1.08)}
+.hero::before{content:"";position:absolute;inset:auto 12% 0;height:65%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 24%,transparent),transparent)}
+.ls:hover{transform:translateY(-3px);box-shadow:0 12px 24px -16px var(--pri)}
+.ls.done{border-color:var(--gold)}
+.btn{box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 55%,#000)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--pri) 55%,#000)}.btn.alt{box-shadow:none}.btn.alt:hover{border-color:var(--gold)}
+.w{box-shadow:0 10px 28px -22px var(--ink)}
+.opt:hover{border-color:var(--gold)}
+pre{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 12%,transparent)}
+.bar i{box-shadow:0 0 12px color-mix(in srgb,var(--gold) 60%,transparent)}
+:root{--acc:#6d4aff}
+.logo{display:inline-flex;align-items:center;gap:8px}.lg{width:38px;height:38px;transition:transform .5s}.logo:hover .lg{transform:rotate(90deg)}
+.pts{display:inline-flex;gap:6px;align-items:center;font:12px "Press Start 2P",monospace;padding:7px 12px;border:2px solid var(--gold);border-radius:8px;background:var(--card);color:var(--gold);direction:ltr}.gm{width:16px;height:16px}.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.25)}}
+.coach{display:flex;gap:14px;align-items:center;margin:10px 0}.mc{width:96px;flex:none;overflow:visible}.big{justify-content:center;margin:0 auto 6px}.big .mc{width:130px}
+.fl{animation:bob 3s ease-in-out infinite}.ey{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}.pls{animation:pulse 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes pulse{50%{opacity:.45}}
+.bub{position:relative;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:8px 14px;font-size:15px;line-height:1.7;animation:rise .4s}
+.bub::before{content:"";position:absolute;right:-8px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--card);border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:rotate(45deg)}
+.fg{width:24px;height:24px;animation:fgf 4s ease-in-out infinite}.hero>.fg{position:absolute}.g1{top:70px;right:12%}.g2{top:150px;left:10%;animation-delay:-1.3s}.g3{top:270px;right:20%;width:18px;height:18px;animation-delay:-2.4s}
+@keyframes fgf{50%{transform:translateY(-12px) rotate(14deg)}}
+.pix{display:block;font:10px "Press Start 2P",monospace;letter-spacing:1px;color:var(--acc);margin-top:6px;direction:ltr}.bl{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.go{margin-top:18px;font-size:18px;padding:10px 30px;animation:glow 2.2s infinite}@keyframes glow{50%{filter:drop-shadow(0 0 10px var(--pri))}}
+.lv{font:9px "Press Start 2P",monospace;background:var(--acc);color:#fff;padding:4px 7px;border-radius:4px;direction:ltr;display:inline-block;margin-bottom:2px}
+.ls{position:relative;animation:rise .5s ease-out backwards}.lessons>:nth-child(2){animation-delay:.07s}.lessons>:nth-child(3){animation-delay:.14s}.lessons>:nth-child(4){animation-delay:.21s}.lessons>:nth-child(5){animation-delay:.28s}.lessons>:nth-child(6){animation-delay:.35s}.lessons>:nth-child(7){animation-delay:.42s}.lessons>:nth-child(8){animation-delay:.49s}
+.lessons{position:relative}.lessons::before{content:"";position:absolute;top:20px;bottom:20px;inset-inline-start:38px;border-inline-start:3px dashed var(--line)}
+.in{animation:rise .45s ease-out}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.ed{width:100%;min-height:140px;direction:ltr;text-align:left;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.po{min-height:56px;white-space:pre-wrap;margin-top:10px}
+.chg{font:500 14px Tajawal;color:var(--acc);text-decoration:none;border:1.5px solid var(--acc);border-radius:99px;padding:0 12px;margin-inline-start:10px;vertical-align:middle}
+.paths::before{display:none}
+.pv{width:100%;height:220px;border:1.5px solid var(--line);border-radius:8px;background:#fff;display:block}
+.jmp{display:block;margin-top:4px;font-size:14px;color:var(--acc);pointer-events:auto}
+.hero{border-radius:170px 170px 16px 16px;padding-top:50px}
+.fg,.pix{display:none}.go{animation:none}
+.btn{box-shadow:none}.btn:active{transform:none}
+.lv{font:600 11px ui-monospace,Menlo,Consolas,monospace;background:none;color:var(--acc);border:1.5px solid var(--acc);padding:1px 6px}
+.pts{font:600 13px ui-monospace,Menlo,Consolas,monospace}
+.ls:hover{transform:translateY(-1px)}.w{box-shadow:none}
+.gd{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+.gd summary{cursor:pointer;list-style:none;display:grid;gap:2px;position:relative;padding-inline-end:28px}.gd summary::-webkit-details-marker{display:none}
+.gd summary span{color:var(--mut);font-size:15px}.gd summary::after{content:"+";position:absolute;inset-inline-end:0;top:0;color:var(--gold);font-size:22px;line-height:1}.gd[open] summary::after{content:"−"}
+.gd p{margin:10px 0 0}.gd pre{margin:10px 0 0}.gd[open]{border-color:var(--pri)}
+@media (min-width:900px){main{max-width:900px}.lessons{grid-template-columns:1fr 1fr}.lessons::before{display:none}}
+@media (max-width:560px){body{font-size:16px}header{flex-wrap:wrap;gap:6px;padding:8px 12px}.logo{font-size:23px}.logo small{display:none}.lg{width:32px;height:32px}nav{gap:8px;font-size:14px}.pts{font-size:11px;padding:4px 8px}.tg{width:32px;height:32px}main{padding:14px 14px 48px}
+.hero{border-radius:110px 110px 14px 14px;padding:40px 12px 20px}.hero h1{font-size:34px}
+.big{flex-direction:column;gap:12px}.big .mc{width:100px}.big .bub::before{right:auto;left:50%;top:-8px;margin:0 0 0 -6px;border-right:0;border-left:2px solid var(--acc)}
+.coach:not(.big) .mc{width:68px}.cart{font-size:24px;border-radius:80px 80px 10px 10px}h2{font-size:21px}.ls{padding:12px}
+.row label{flex:1 1 130px}input,select{width:100%}.pv{height:200px}}
+.dp{padding-inline-start:22px}.dp li{margin:8px 0}.dp li::marker{color:var(--gold)}
+.hero>.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.city rect{fill:var(--gold);opacity:.2}.wn{fill:var(--gold);animation:wn 6s infinite}@keyframes wn{0%,55%{opacity:.1}65%,100%{opacity:.85}}
+.tw{fill:var(--ink);animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}
+.moon{fill:var(--gold);opacity:.55;animation:mn 8s ease-in-out infinite}@keyframes mn{50%{opacity:.9}}
+.hero>.gl{position:absolute;bottom:-10px;inset-inline-start:var(--x);font:600 18px ui-monospace,Menlo,monospace;color:var(--pri);opacity:0;animation:gl 10s linear infinite;animation-delay:var(--d);pointer-events:none}
+@keyframes gl{10%,85%{opacity:.5}100%{transform:translateY(-330px);opacity:0}}
+.ls{overflow:hidden}.ls::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 65%);transform:translateX(-120%);transition:transform .9s}.ls:hover::after{transform:translateX(120%)}
+.bar i{background:linear-gradient(90deg,var(--pri),var(--gold),var(--pri));background-size:200% 100%;animation:shn 3s linear infinite}@keyframes shn{to{background-position:-200% 0}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.stats span{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:2px 14px;font-size:15px}.stats b{color:var(--gold)}
+.bdg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bdg span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px;padding:2px 10px;opacity:.55;filter:grayscale(1)}.bdg span.on{opacity:1;filter:none;border:1.5px solid var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 12%,transparent)}.bdg i{font-style:normal}
+.av{width:130px;margin:0 auto 6px}.av svg{width:100%;display:block}.sp{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}.sp rect{fill:var(--card);stroke:var(--gold);stroke-width:3}.av text{fill:var(--pri);font-size:58px}
+.nick{font:700 22px "Reem Kufi",Tajawal,sans-serif;color:var(--gold);animation:shm 3s ease-in-out infinite}@keyframes shm{50%{filter:drop-shadow(0 0 8px var(--gold))}}
+.cts{display:grid;gap:10px}.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px}.ct:hover{border-color:var(--pri)}.ct b{color:var(--gold)}
+@media (min-width:700px){.cts{grid-template-columns:repeat(3,1fr)}.ct{flex-direction:column;align-items:flex-start}}
+body{background-image:none}header{background:var(--card);backdrop-filter:none;border-bottom:3px solid var(--line)}.band,.pat,.hero::before{display:none}
+h1,h2,h3,.kufi,.logo,.btn,.lv,.pts,.cart{font-family:"Pixelify Sans","Reem Kufi",Tajawal,sans-serif}
+.hero{min-height:540px;display:flex;flex-direction:column;align-items:center;margin-top:12px;padding:28px 14px 140px;border:3px solid var(--line);border-radius:0;box-shadow:6px 6px 0 rgba(0,0,0,.35);background:linear-gradient(180deg,var(--sk1),var(--sk2) 55%,var(--sk3))}
+.hero>.land{position:absolute;inset:auto 0 0;width:100%;height:46%;pointer-events:none}
+.hero h1{font-size:54px;text-shadow:4px 4px 0 rgba(0,0,0,.35)}.hero p{color:var(--ink);text-shadow:1px 1px 0 rgba(0,0,0,.25)}
+.pix{display:block;font:13px "Press Start 2P",monospace;color:var(--gold);letter-spacing:2px;text-shadow:2px 2px 0 rgba(0,0,0,.45);margin:4px 0 8px}.bl{animation:bl 1.2s steps(2) infinite}
+.tw{fill:var(--star)}.m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:var(--m3)}.mud{fill:var(--mud)}.mud2,.trk{fill:var(--mud2)}.lf{fill:var(--lf)}.gr1{fill:var(--g1)}.gr2{fill:var(--g2)}.fp{fill:#ff8fc8;animation:tw 3s infinite}.fy{fill:#ffe066;animation:tw 3.4s infinite}.c{fill:var(--cl)}.orb{fill:var(--orb)}
+.cl{animation:drift 80s linear infinite}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(230px)}}
+.ls,.w,.gd,.ct,.opt,.stats span,.bdg span,.bub,.tg,.pts,input,select,textarea,pre,.cart,.ed,.pv{border-radius:0;border-width:3px}
+.ls,.w{box-shadow:5px 5px 0 rgba(0,0,0,.35)}.ls:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(0,0,0,.35)}
+.ls .ic{transform:none;border-radius:0;border-width:3px;background:var(--bg)}.ls .ic span{transform:none}
+.btn{background:var(--gold);color:#1b1400;border:3px solid #1b1400;border-radius:0;box-shadow:0 4px 0 rgba(0,0,0,.55);font-weight:700}.btn:active{transform:translateY(4px);box-shadow:none}.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}.go{font-size:20px;padding:10px 26px}
+.step h3::before{border-radius:0}.mc{shape-rendering:crispEdges}
+:root{--bg:#eef1ff;--card:#ffffff;--ink:#1a1d3a;--mut:#555b8a;--pri:#ffc400;--gold:#a87400;--line:#b9c0e8;--ok:#157a3d;--bad:#b3261e;--on:#1a1d3a;--acc:#6d4aff;--bd:var(--line);--sky1:#6fc3ff;--sky2:#97d8ff;--sky3:#c8ecff;--m1:#7fa6c9;--m2:#6e9a77;--mud:#d2995f;--mud2:#a8703e;--gr:#4f9a4a;--palm:#2f7a3a;--cl:#ffffff;--cel:#ffd23f;--starop:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1024;--card:#161a3a;--ink:#e9ebff;--mut:#a3a9d6;--pri:#ffd23f;--gold:#ffd23f;--line:#2d3470;--ok:#7ee787;--bad:#ff7b8f;--on:#13122b;--acc:#9a86ff;--sky1:#0a0d28;--sky2:#131a45;--sky3:#222b66;--m1:#2c3566;--m2:#222a52;--mud:#7a5a4a;--mud2:#5a3f35;--gr:#1d3b3a;--palm:#2a5a4a;--cl:#4350a0;--cel:#e6e9ff;--starop:1}}
+:root[data-theme="dark"]{--bg:#0d1024;--card:#161a3a;--ink:#e9ebff;--mut:#a3a9d6;--pri:#ffd23f;--gold:#ffd23f;--line:#2d3470;--ok:#7ee787;--bad:#ff7b8f;--on:#13122b;--acc:#9a86ff;--sky1:#0a0d28;--sky2:#131a45;--sky3:#222b66;--m1:#2c3566;--m2:#222a52;--mud:#7a5a4a;--mud2:#5a3f35;--gr:#1d3b3a;--palm:#2a5a4a;--cl:#4350a0;--cel:#e6e9ff;--starop:1}
+body{background-image:none}
+.ls,.w,.gd,.ct,.opt,pre,.cart,.stats span,.bdg span,.pv,.ed,input,select,.tg,.pts,.btn{border:3px solid var(--bd);border-radius:0;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.cart{border-color:var(--gold)}.bub{border-radius:0;border-width:3px}
+.btn{background:var(--pri);color:var(--on);border-color:var(--on);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);font-weight:700}.btn:active{transform:translateY(2px)}.btn.alt{background:var(--card);color:var(--ink);border-color:var(--bd);box-shadow:none}
+.tg{background:var(--card)}.pts{background:var(--card);color:var(--gold);font:11px "Press Start 2P",ui-monospace,monospace}.lv{font-family:"Press Start 2P",ui-monospace,monospace;font-size:8px;border-radius:0}
+.ls .ic{transform:none;border-radius:0;border:3px solid var(--gold)}.ls .ic span{transform:none}.ls.done .ic{background:var(--gold);color:var(--on)}
+.ls:hover{transform:none;border-color:var(--pri)}.ls::after{display:none}
+header{background:var(--bg);backdrop-filter:none;border-bottom:3px solid var(--bd)}.logo small{font:8px "Press Start 2P",monospace}
+.band{height:8px;opacity:1;border:0;background:repeating-linear-gradient(90deg,var(--pri) 0 8px,transparent 8px 16px)}
+h2{text-shadow:3px 3px 0 color-mix(in srgb,var(--acc) 35%,transparent)}h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--pri);margin-inline-end:10px}
+.bar{border-radius:0;height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 12px)}.bar i{border-radius:0;box-shadow:none;animation:none;background:repeating-linear-gradient(90deg,var(--pri) 0 10px,transparent 10px 12px)}
+.pat,.hero::before{display:none}
+.hero{border-radius:0;border:0;margin-top:14px;padding:30px 14px clamp(150px,26vw,250px);background:linear-gradient(var(--sky1) 0 30%,var(--sky2) 30% 60%,var(--sky3) 60%);box-shadow:0 -4px 0 var(--bd),0 4px 0 var(--bd),-4px 0 0 var(--bd),4px 0 0 var(--bd)}
+.hero>.sky{inset:auto 0 0 0;width:100%;height:clamp(190px,32vw,300px)}
+.hero h1{font-size:52px;text-shadow:4px 4px 0 rgba(0,0,0,.35);color:var(--ink)}.hero h1::after{content:"CODEK";display:block;font:11px "Press Start 2P",monospace;letter-spacing:5px;color:var(--acc);margin-top:8px;text-shadow:none}
+.hero p{display:inline-block;max-width:460px;padding:6px 14px;background:color-mix(in srgb,var(--card) 82%,transparent)}.hero .bub{background:var(--card)}
+.fl{animation:bob 2s steps(4) infinite}.big .mc{width:112px}
+.st{fill:#fff;animation:tw 3s steps(3) infinite}.sg{opacity:var(--starop)}.cel{fill:var(--cel)}.cld rect{fill:var(--cl)}.cld{animation:drift 70s linear infinite}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(270px)}}
+.m1{fill:var(--m1)}.m2{fill:var(--m2)}.td{fill:var(--mud)}.td2,.tr{fill:var(--mud2)}.pl,.gt,.gr2{fill:var(--palm)}.gr{fill:var(--gr)}.fw{fill:#ff8fb8}.gt{animation:sw 2s steps(2) infinite}@keyframes sw{50%{transform:translateX(1px)}}
+.wn{fill:#ffd23f}
+@media (max-width:560px){.hero{padding:26px 10px 160px}.hero h1{font-size:42px}}
+:root[data-theme="dark"]{--bg:#0e1124;--card:#161a36;--ink:#d9dcf3;--mut:#98a0cb;--pri:#f2c94c;--gold:#d9b857;--line:#2a3068;--ok:#86d99a;--bad:#f08fa0;--on:#15142a;--acc:#a396f5;--sky1:#0b0e26;--sky2:#11173d;--sky3:#1c2557}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1124;--card:#161a36;--ink:#d9dcf3;--mut:#98a0cb;--pri:#f2c94c;--gold:#d9b857;--line:#2a3068;--ok:#86d99a;--bad:#f08fa0;--on:#15142a;--acc:#a396f5;--sky1:#0b0e26;--sky2:#11173d;--sky3:#1c2557}}
+:root[data-theme="dark"]{--bg:#0e1124;--card:#161a36;--ink:#d9dcf3;--mut:#98a0cb;--pri:#f2c94c;--gold:#d9b857;--line:#2a3068;--ok:#86d99a;--bad:#f08fa0;--on:#15142a;--acc:#a396f5;--sky1:#0b0e26;--sky2:#11173d;--sky3:#1c2557}
+.wn{fill:#f2c94c}
+code{direction:ltr;unicode-bidi:isolate;background:var(--bg);padding:0 6px;font:.9em ui-monospace,Menlo,Consolas,monospace}
+.tabs{gap:8px;margin:10px 0}.tabs .btn{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.star path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 48 48"><g style="fill:var(--card);stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round"><rect x="9" y="9" width="30" height="30" rx="3"/><rect x="9" y="9" width="30" height="30" rx="3" transform="rotate(45 24 24)"/></g><path d="M18 19l7 5-7 5M27 31h6" style="fill:none;stroke:var(--pri);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"/></symbol><symbol id="gem" viewBox="0 0 20 20"><path d="M10 1l8 8-8 10L2 9z" style="fill:var(--gold)"/><path d="M2 9h16M10 1l-3 8 3 10 3-10z" style="fill:none;stroke:var(--card);stroke-width:1;opacity:.7"/></symbol></defs></svg>
+<header><a class="logo kufi" href="#"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><use href="#lg"/></svg><span>كودك</span><small>codek</small></a><nav><a href="#paths">المسارات</a><a href="#glossary">القاموس</a><a href="#tools">الأدوات</a><a href="#about">المطوّر</a><button class="tg" id="th" aria-label="تبديل المظهر بين الفاتح والداكن"></button><span class="pts" id="pts" title="نقاطك">0</span></nav></header>
+<div class="band"></div>
+<main id="app"></main>
+<footer>كودك · نتعلّم بالفهم لا بالحفظ · صُنع بواسطة <a href="#about">بريق</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/skulpt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/skulpt-stdlib.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=(a,e)=>`<span class="t"><b>${a}</b><i>${e}</i></span>`;
+let S={pts:0,d:{}};
+try{S=JSON.parse(localStorage.getItem('codek'))||S}catch(e){}
+const save=()=>{try{localStorage.setItem('codek',JSON.stringify(S))}catch(e){}};
+const need=i=>i*(L===FUND?25:40),pp=()=>L.reduce((s,l)=>{const d=S.d[l.id]||{};return s+(d.t?10:0)+(d.q?20:0)+(d.c?30:0)},0),isOpen=i=>pp()>=need(i)||i<=((S.u||{})[(PATHS.find(p=>p.l===L)||{}).id]??-1);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1600)}
+function showPts(){const p=$('#pts');p.innerHTML='<svg class="gm" viewBox="0 0 20 20"><use href="#gem"/></svg>'+S.pts;p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
+function award(id,k,p){S.d[id]=S.d[id]||{};if(S.d[id][k])return;S.d[id][k]=1;day();if(k==='t')say('happy','جميل! كسبت '+p+' نقاط. الآن افهم الفكرة ثم اختبر نفسك.');S.pts+=p;save();showPts();toast('+'+p+' نقطة')}
+
+const FUND=[
+{id:'vars',n:'المتغيرات',en:'Variables',ic:'◈',
+ problem:'تدير متجراً صغيراً، وتريد أن يتذكّر البرنامج سعر الخبز. وغداً يتغيّر السعر. أين يضع البرنامج الرقم؟ وكيف يجده لاحقاً؟',
+ w:'vars',
+ explain:`${T('المتغير','Variable')} صندوق له اسم، وبداخله ${T('قيمة','Value')}. تستطيع تغيير ما بداخله متى شئت، ويبقى الاسم كما هو. وعملية وضع القيمة في الصندوق تُسمّى ${T('الإسناد','Assignment')}، والعلامة <b>=</b> فيها تعني «ضع» وليس «يساوي».`,
+ code:'price = 3\nprice = 4   # الصندوق نفسه، والقيمة تغيّرت',
+ q:{q:'بعد تنفيذ السطرين: x = 5 ثم x = x + 2، كم تصبح قيمة x؟',o:['5','7','2','يحدث خطأ'],a:1,why:'يحسب الحاسوب الطرف الأيمن أولاً (5 + 2 = 7) ثم يضع الناتج في x.'}},
+{id:'types',n:'أنواع البيانات',en:'Data Types',ic:'◇',
+ problem:'تكتب 3 + 4 فيعطيك 7. لكن ماذا لو كان الرقمان بين علامتي تنصيص: "3" + "4"؟ هل يتصرف الحاسوب بالطريقة نفسها؟',
+ w:'types',
+ explain:`لكل ${T('قيمة','Value')} ${T('نوع','Data Type')} يحدد ما يمكن فعله بها: ${T('عدد صحيح','Integer')} مثل 12، و${T('عدد عشري','Float')} مثل 3.5، و${T('نص','String')} مثل "سلام"، و${T('منطقي','Boolean')} صحيح أو خطأ. و${T('المعاملات','Operators')} مثل + تتصرف بحسب النوع: تجمع الأعداد وتلصق النصوص.`,
+ code:'3 + 4        # 7\n"3" + "4"    # "34"',
+ q:{q:'ماذا ينتج عن "3" + "4" في أغلب اللغات؟',o:['7','"34"','خطأ','0'],a:1,why:'القيمتان نصّان، والجمع بين نصين يلصق أحدهما بالآخر.'}},
+{id:'cond',n:'الشروط',en:'Conditions',ic:'❖',
+ problem:'تطبيق ترحيب: إذا كان الجو حاراً يقترح عصيراً بارداً، وإلا يقترح شاياً. كيف يقرر البرنامج بين الطريقين؟',
+ w:'cond',
+ explain:`${T('الشرط','Condition')} سؤال جوابه نعم أو لا، ويسمّى هذا النوع ${T('قيمة منطقية','Boolean')}: صحيح (True) أو خطأ (False). ثم يختار البرنامج فرعاً من الطريق بحسب الجواب، وهذا هو ${T('التفرّع','Branching')} (if / else).`,
+ code:'if temp >= 30:\n    suggest "عصير بارد"\nelse:\n    suggest "شاي"',
+ q:{q:'إذا كان age = 18 وكان الشرط age >= 18، فماذا يحدث؟',o:['يُنفَّذ فرع «نعم»','يُنفَّذ فرع «لا»','يحدث خطأ','لا يُنفَّذ شيء'],a:0,why:'الرمز >= يعني «أكبر من أو يساوي»، و18 تساوي 18، فالشرط صحيح.'}},
+{id:'loops',n:'الحلقات',en:'Loops',ic:'✦',
+ problem:'تريد أن يكتب البرنامج «سلام» مئة مرة. هل تكتب مئة سطر بيدك؟ وماذا لو صارت ألف مرة؟',
+ w:'loops',
+ explain:`${T('الحلقة','Loop')} تكرّر مجموعة أوامر عدة مرات. وكل مرّة تسمّى ${T('تكرارة','Iteration')}. ولا بد من نقطة توقف، وإلا صارت ${T('حلقة لا نهائية','Infinite Loop')} تدور بلا نهاية.`,
+ code:'repeat 3 times:\n    say "سلام"',
+ q:{q:'عدّاد يبدأ من 0، وحلقة تكرّر 4 مرات وتضيف 2 في كل مرة. كم يصبح العدّاد؟',o:['4','6','8','2'],a:2,why:'2 + 2 + 2 + 2 = 8. أربع تكرارات، وكل واحدة أضافت 2.'}},
+{id:'lists',n:'القوائم',en:'Lists',ic:'❈',
+ problem:'عندك أسماء 30 طالباً. هل تنشئ 30 متغيراً؟ وكيف تمرّ عليها كلها بسهولة؟',
+ w:'lists',
+ explain:`${T('القائمة','List / Array')} متغير واحد يحمل عدة قيم مرتبة. لكل عنصر رقم موضعه ${T('الفهرس','Index')}، والعدّ يبدأ من <b>0</b> لا من 1. وتجتمع القوائم مع الحلقات: حلقة تمرّ على كل عنصر.`,
+ code:'items = ["خبز", "حليب"]\nitems[0]       # "خبز"\nadd "تمر" to items',
+ q:{q:'في القائمة [10, 20, 30, 40]، ما قيمة العنصر ذي الفهرس 1؟',o:['10','20','30','40'],a:1,why:'العدّ يبدأ من 0: الفهرس 0 هو 10، والفهرس 1 هو 20.'}},
+{id:'funcs',n:'الدوال',en:'Functions',ic:'✺',
+ problem:'تحسب الضريبة في عشرة أماكن من برنامجك بالطريقة نفسها. هل تنسخ الكود عشر مرات؟ وإذا تغيّرت النسبة فكم موضعاً تعدّل؟',
+ w:'funcs',
+ explain:`${T('الدالة','Function')} أوامر لها اسم، تكتبها مرة واحدة وتستدعيها (${T('استدعاء','Call')}) كلما احتجتها. تستقبل مدخلات تسمّى ${T('معاملات','Parameters')}، وتعطيك الناتج بـ ${T('الإرجاع','Return')}.`,
+ code:'function double(x):\n    return x * 2\n\ndouble(4)   # النتيجة 8',
+ q:{q:'إذا كانت double(x) ترجع x * 2، فما قيمة double(double(3))؟',o:['6','9','12','18'],a:2,why:'الداخلية أولاً: double(3) = 6، ثم double(6) = 12.'}},
+{id:'bugs',n:'الأخطاء وتنقيحها',en:'Debugging',ic:'✷',
+ problem:'كتبت برنامجاً يجمع الأسعار، فطبع 2 بدل 10. لم يتوقف ولم تظهر رسالة خطأ. كيف تعرف أين الخلل؟',
+ w:'bugs',
+ explain:`${T('الخطأ البرمجي','Bug')} طبيعي عند كل مبرمج. والبحث عنه يسمّى ${T('تنقيح الأخطاء','Debugging')}: تتوقع القيمة، ثم تتتبع القيم سطراً سطراً حتى ترى أين اختلف الواقع عن توقعك. ${T('خطأ الصياغة','Syntax Error')} يوقف البرنامج، أما ${T('الخطأ المنطقي','Logic Error')} فيعمل البرنامج به لكن بنتيجة خاطئة.`,
+ code:'# المتوقع: 10\n# تتبّع total: 0 → 3 → 5 → 2\n# المجموع يُستبدل بدل أن يُضاف إليه',
+ q:{q:'يعطيك برنامجك ناتجاً غير متوقع. ما أفضل أول خطوة؟',o:['أعيد كتابة البرنامج كله','أتتبّع القيم سطراً سطراً وأقارنها بتوقعي','أغيّر أشياء عشوائياً حتى يعمل','أحذف الجزء الذي لا أفهمه'],a:1,why:'التتبّع يريك السطر الذي ابتعدت عنده القيمة عن توقعك، فتصلح السبب لا العَرَض.'}},
+{id:'algo',n:'الخوارزميات',en:'Algorithms',ic:'❋',
+ problem:'تريد برنامجاً يحسب متوسط درجتين. قبل كتابة أي كود: ما الخطوات؟ وبأي ترتيب؟',
+ w:'algo',
+ explain:`${T('الخوارزمية','Algorithm')} خطوات مرتبة تحلّ مشكلة. والمبرمج الماهر يقسّم المشكلة الكبيرة إلى مشكلات صغيرة، ويحلّ كلاً منها بما تعلمته: متغيرات وشروط وحلقات وقوائم ودوال.`,
+ code:'1. اقرأ الدرجتين\n2. اجمعهما\n3. اقسم المجموع على 2\n4. اطبع الناتج',
+ q:{q:'تريد بناء تطبيق مهام. ما أنسب بداية؟',o:['كتابة كل الكود دفعة واحدة','تقسيمه إلى أجزاء صغيرة: إضافة مهمة، عرضها، حذفها','اختيار الألوان أولاً','انتظار أداة جاهزة'],a:1,why:'تقسيم المشكلة يجعل كل جزء صغيراً يمكن حلّه واختباره وحده.'}}
+];
+
+const PY=[
+{id:'pyprint',n:'أول برنامج',en:'print()',ic:'▶',w:'py',
+ problem:'تريد أن يحيّيك برنامجك بالاسم. ما أبسط أمر يجعل الحاسوب «يتكلّم»؟',
+ start:'print("مرحباً يا عالم")\nprint("اسمي كودك")',
+ explain:`الدالة ${T('print','Print')} تعرض ما بين القوسين على الشاشة. والنص ${T('النص','String')} يُكتب بين علامتي تنصيص. وينفّذ بايثون الأوامر من الأعلى إلى الأسفل، سطراً بعد سطر.`,
+ code:'print("مرحباً")',
+ q:{q:'ماذا يظهر عند تنفيذ: print("2 + 3")؟',o:['5','2 + 3','خطأ','"2 + 3" بعلامتي التنصيص'],a:1,why:'ما بين علامتي التنصيص نصّ يُعرض كما هو دون حساب.'},
+ ch:{t:'اكتب سطرين',task:'اطبع سطرين بالضبط: الأول Hello والثاني codek.',start:'# اكتب كودك هنا\n',tests:[['','Hello\ncodek']],hint:'استخدم print مرتين، كل واحدة في سطر، والنص بين علامتي تنصيص.'}},
+{id:'pyvars',n:'متغيرات بايثون',en:'Variables',ic:'✎',w:'py',
+ problem:'عندك سعر الخبز وعدد الأرغفة، وتريد المجموع دون أن تعيد كتابة الأرقام كل مرة.',
+ start:'price = 3\ncount = 4\ntotal = price * count\nprint("المجموع:", total)',
+ explain:`في بايثون تنشئ ${T('المتغير','Variable')} بمجرد أن تضع فيه قيمة بـ <b>=</b>، لا حاجة لتعريف نوعه. ويمكن لـ print أن تعرض أكثر من شيء بفاصلة. والنتيجة تبقى صحيحة بعد تغيير السعر، لأنك تعدّل مكاناً واحداً.`,
+ code:'price = 3\ncount = 4\nprint(price * count)   # 12',
+ q:{q:'ماذا يطبع هذا الكود؟ a = 4، ثم b = a، ثم a = 9، ثم print(b)',o:['9','4','13','خطأ'],a:1,why:'b أخذ قيمة a وقت الإسناد (4)، وتغيير a لاحقاً لا يغيّر b.'},
+ ch:{t:'مساحة مستطيل',task:'عرّف width = 6 و height = 4 ثم اطبع المساحة فقط (بدون نص إضافي).',start:'width = 6\nheight = 4\n# اطبع المساحة',tests:[['','24']],hint:'المساحة = width * height، ضعها داخل print.'}},
+{id:'pyinput',n:'قراءة مدخلات',en:'input()',ic:'⌨',w:'py',inp:'12',
+ problem:'تريد أن يسأل برنامجك المستخدم عن عمره، ثم يخبره بعمره بعد سنة.',
+ start:'age = input("كم عمرك؟ ")\nnext_year = int(age) + 1\nprint(next_year)',
+ explain:`الدالة ${T('input','Input')} تقرأ ما يكتبه المستخدم، وتعيده دائماً ${T('نصاً','String')} حتى لو كتب رقماً. لتحسب به حوّله بـ int (${T('تحويل النوع','Type Casting')}).`,
+ code:'n = input()        # "5" نص\nm = int(n)         # 5 عدد',
+ q:{q:'المستخدم كتب 5 عند input()، فخزّناها في age. ماذا يطبع print(age + age)؟',o:['10','55','خطأ','5'],a:1,why:'age نصّ، فيُلصق النصان: "5" + "5" = "55".'},
+ ch:{t:'ضعّف الرقم',task:'اقرأ رقماً بـ input ثم اطبع ضعفه فقط.',start:'n = input()\n# حوّله لرقم ثم اطبع ضعفه',tests:[['4','8'],['10','20']],hint:'حوّل المدخل بـ int قبل أن تضربه في 2.'}},
+{id:'pyif',n:'الشروط في بايثون',en:'if / else',ic:'⚖',w:'py',inp:'20',
+ problem:'برنامج بوابة: يسمح بالدخول للبالغين فقط. كيف يقرر؟',
+ start:'age = int(input())\nif age >= 18:\n    print("أهلاً بالبالغين")\nelse:\n    print("ما زال مبكراً")',
+ explain:`${T('الشرط','Condition')} ينتهي بنقطتين :، وما داخله يُكتب بمسافة بادئة (${T('مسافة بادئة','Indentation')} بأربع مسافات). هذه المسافة تخبر بايثون ما الذي يتبع الشرط. ولاحظ: == للمقارنة، أما = فللإسناد.`,
+ code:'if age >= 18:\n    print("مسموح")\nelse:\n    print("ممنوع")',
+ q:{q:'x = 7 ثم: if x > 5: print("A") ثم if x > 10: print("B"). ماذا يظهر؟',o:['A','B','A ثم B','لا شيء'],a:0,why:'الشرط الأول صحيح (7 > 5)، والثاني خطأ (7 ليست أكبر من 10).'},
+ ch:{t:'زوجي أم فردي',task:'اقرأ رقماً، واطبع even إن كان زوجياً وإلا odd.',start:'n = int(input())\n# أكمل الشرط',tests:[['4','even'],['7','odd'],['0','even']],hint:'الباقي من القسمة على 2 يُحسب بـ %: جرّب n % 2 == 0.'}},
+{id:'pyloop',n:'التكرار في بايثون',en:'for loop',ic:'↻',w:'py',
+ problem:'اطبع جدول ضرب 3 من 1 إلى 5. هل تكتب خمسة أوامر print؟',
+ start:'for i in range(1, 6):\n    print(i, "× 3 =", i * 3)',
+ explain:`${T('حلقة for','For Loop')} تكرّر المسافة البادئة التي تتبعها. و range(1, 6) تعطي 1 ثم 2 حتى 5، فهي تتوقف <b>قبل</b> الرقم الأخير. المتغير i يتغيّر في كل ${T('تكرارة','Iteration')}.`,
+ code:'for i in range(3):\n    print(i)   # 0 ثم 1 ثم 2',
+ q:{q:'ماذا يطبع: for i in range(3): print(i)؟',o:['1 ثم 2 ثم 3','0 ثم 1 ثم 2','0 ثم 1 ثم 2 ثم 3','3'],a:1,why:'range(3) يبدأ من 0 ويتوقف قبل 3.'},
+ ch:{t:'مجموع الأعداد',task:'اقرأ n واطبع مجموع الأعداد من 1 إلى n.',start:'n = int(input())\ntotal = 0\n# أكمل',tests:[['3','6'],['10','55']],hint:'أضف i إلى total داخل حلقة range(1, n + 1)، واطبع total بعد الحلقة.'}},
+{id:'pylist',n:'القوائم في بايثون',en:'Lists',ic:'☰',w:'py',
+ problem:'قائمة تسوّق فيها أصناف كثيرة. كيف تحفظها في متغير واحد، وتطبعها كلها، وتعرف عددها؟',
+ start:'items = ["خبز", "حليب", "تمر"]\nitems.append("جبن")\nprint(len(items))\nfor x in items:\n    print(x)',
+ explain:`${T('القائمة','List')} تُكتب بين أقواس مربعة وتحمل عدة قيم. أضف بـ append، وعدّ بـ len، وامرّ عليها بحلقة for. و${T('الفهرس','Index')} يبدأ من 0.`,
+ code:'items = ["خبز", "حليب"]\nitems[0]   # "خبز"',
+ q:{q:'إذا كانت nums = [5, 8, 2] فماذا يطبع print(nums[1])؟',o:['5','8','2','خطأ'],a:1,why:'الفهرس 1 هو العنصر الثاني، لأن العدّ يبدأ من 0.'},
+ ch:{t:'أكبر رقم',task:'اقرأ ثلاثة أرقام يفصل بينها فراغ في سطر واحد، واطبع أكبرها.',start:'parts = input().split()\n# حوّلها إلى أرقام ثم اطبع الأكبر',tests:[['3 9 4','9'],['10 2 7','10']],hint:'حوّل كل عنصر بـ int داخل حلقة وخزّنه في قائمة جديدة، ثم استخدم max.'}},
+{id:'pyfunc',n:'الدوال في بايثون',en:'def',ic:'⚙',w:'py',
+ problem:'تحتاج نفس الحساب في ثلاثة مواضع. هل تكتب المعادلة ثلاث مرات؟',
+ start:'def square(n):\n    return n * n\n\nprint(square(4))\nprint(square(7))',
+ explain:`${T('الدالة','Function')} تُعرّف بـ def وتأخذ ${T('معاملات','Parameters')}. وreturn تُعيد قيمة لمن استدعاها، أما print فتعرض على الشاشة فقط. الفرق مهم: ما تعيده الدالة يمكنك استخدامه في حسابات أخرى.`,
+ code:'def greet(name):\n    return "أهلاً " + name',
+ q:{q:'def f(x): print(x * 2)، ثم y = f(3)، ثم print(y). ماذا يظهر؟',o:['6 فقط','None فقط','6 ثم None','خطأ'],a:2,why:'f تطبع 6 لكنها لا تُرجع شيئاً، فتصبح y هي None.'},
+ ch:{t:'دالة الأكبر',task:'عرّف دالة bigger(a, b) تُرجع الأكبر، ثم اطبع ناتجها للرقمين المقروءين.',start:'def bigger(a, b):\n    pass\n\na, b = input().split()\nprint(bigger(int(a), int(b)))',tests:[['3 8','8'],['9 2','9']],hint:'داخل الدالة استخدم if للمقارنة ثم return للأكبر، ولا تكتب print داخلها.'}},
+{id:'pystr',n:'النصوص بعمق',en:'Strings',ic:'❙',w:'py',inp:'  sara ali ',
+ problem:'تريد تنظيف اسم كتبه مستخدم بمسافات زائدة وأحرف عشوائية، ثم عرض أول حرف منه.',
+ start:'name = input()\nclean = name.strip().title()\nprint(clean)\nprint(clean[0])\nprint(len(clean))',
+ explain:`${T('النص','String')} مثل القائمة: له فهرس وشرائح [a:b]. وله دوال جاهزة مثل strip لحذف المسافات، وlower وupper وtitle وreplace وsplit. والنصوص لا تتغيّر في مكانها (${T('غير قابلة للتعديل','Immutable')})، كل دالة تُنشئ نصاً جديداً.`,
+ code:'s = "python"\ns[0]     # p\ns[1:4]   # yth',
+ q:{q:'إذا كانت s = "python" فماذا تعطي s[1:4]؟',o:['yth','pyth','ytho','yt'],a:0,why:'الشريحة تبدأ من الفهرس 1 وتتوقف قبل 4: الحروف y وt وh.'},
+ deep:['استدعاء name.strip() لا يغيّر name نفسه، لذلك نخزّن الناتج في متغيّر.','النصوص العربية تعمل كما تعمل اللاتينية في بايثون، لكن lower وupper لا أثر لهما عليها.','جرّب: اعكس نصاً بـ s[::-1] ثم اكتب برنامجاً يكشف هل الكلمة متناظرة.'],
+ ch:{t:'اسم نظيف',task:'اقرأ اسماً واطبعه بلا مسافات زائدة وبأحرف صغيرة، ثم في السطر التالي عدد حروفه.',start:'name = input()\n# أكمل',tests:[['  Sara ','sara\n4'],['ALI','ali\n3']],hint:'استخدم strip() ثم lower()، واطبع الناتج ثم len(الناتج).'}},
+{id:'pywhile',n:'حلقة while',en:'while',ic:'↺',w:'py',inp:'3',
+ problem:'تريد إعادة سؤال المستخدم حتى يكتب الإجابة الصحيحة، ولا تعرف كم مرة سيخطئ. حلقة for تحتاج عدداً معلوماً، فماذا تستخدم؟',
+ start:'n = int(input())\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint("Go")',
+ explain:`${T('حلقة while','While Loop')} تكرّر ما دام الشرط صحيحاً، وأنت المسؤول عن تغيير ما يجعله خطأ، وإلا صارت لا نهائية. break تخرج منها فوراً، وcontinue تقفز إلى الدورة التالية.`,
+ code:'while condition:\n    ...\n    update()',
+ q:{q:'ماذا يحدث لو نسينا السطر n = n - 1 داخل الحلقة؟',o:['حلقة لا نهائية','تعمل مرة واحدة','خطأ صياغة','تنتهي فوراً'],a:0,why:'الشرط n > 0 لن يتغيّر أبداً، فتبقى الحلقة تدور.'},
+ deep:['قاعدة: تأكد أن شيئاً داخل الحلقة يقرّبها من النهاية.','while True مع break نمط شائع: كرّر للأبد حتى يحدث شيء.','for حين تعرف المجموعة، وwhile حين تعرف الشرط فقط.'],
+ ch:{t:'العدّ التنازلي',task:'اقرأ رقماً n واطبع العدّ التنازلي من n إلى 1 كل رقم في سطر، ثم اطبع Go.',start:'n = int(input())\n# أكمل بحلقة while',tests:[['3','3\n2\n1\nGo'],['1','1\nGo']],hint:'ابدأ بـ while n > 0 وأنقص n بواحد داخل الحلقة.'}}
+];
+const WEB=[
+{id:'webhtml',n:'هيكل الصفحة',en:'HTML',ic:'❖',w:'web',
+ problem:'تريد صفحة فيها عنوان وفقرة تعرّف بنفسك. كيف يعرف المتصفح أيّ نص عنوان وأيّ نص فقرة؟',
+ start:'<h1>مرحباً بك</h1>\n<p>أنا أتعلّم البرمجة مع كودك.</p>',
+ explain:`${T('الوسم','Tag')} له بداية ونهاية، ويحدد معنى ما بينهما: h1 عنوان رئيسي، وp فقرة. فـ ${T('HTML','HTML')} لا تقول للمتصفح ماذا يفعل، بل ماذا يعني كل شيء. غيّر النص في المحرر وانظر المعاينة.`,
+ code:'<h1>عنوان</h1>\n<p>فقرة</p>',
+ q:{q:'ما الوسم الذي يُنهي فقرة بدأت بـ &lt;p&gt;؟',o:['&lt;/p&gt;','&lt;p/&gt;','&lt;end&gt;','/p'],a:0,why:'وسم النهاية يكرّر الاسم مع شرطة مائلة قبله.'},
+ ch:{t:'صفحتك الأولى',task:'اكتب عنواناً بالوسم h1 وفقرتين على الأقل بالوسم p.',start:'<h1>عنوان</h1>\n',chk:d=>d.querySelector('h1')&&d.querySelectorAll('p').length>=2,hint:'أغلق كل وسم بنهايته، واكتب <p>نص</p> مرتين.'}},
+{id:'webdoc',n:'هيكل المستند',en:'Document',ic:'▣',w:'web',
+ problem:'صفحتك تعمل في معاينتك، لكن إذا فتحتها على جهاز آخر ظهرت العربية رموزاً غريبة، وقال محرك البحث إنه لا يعرف لغتها. ما الذي ينقص الصفحة؟',
+ start:'<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="utf-8">\n  <title>صفحتي</title>\n</head>\n<body>\n  <h1>مرحباً</h1>\n</body>\n</html>',
+ explain:`الصفحة الكاملة ليست عناصر متناثرة، بل مستند له ${T('رأس','Head')} للمعلومات التي لا تُعرض، و${T('جسم','Body')} لما يراه الزائر. في الرأس: title يظهر على التبويب، وmeta charset لتُعرض العربية سليمة. وفي وسم html الخاصية lang تُعلم المتصفح وقارئ الشاشة بلغة الصفحة.`,
+ code:'<html lang="ar" dir="rtl">\n  <head> ... </head>\n  <body> ... </body>\n</html>',
+ q:{q:'أين يُوضع وسم title الذي يظهر على تبويب المتصفح؟',o:['داخل head','داخل body','قبل html','داخل h1'],a:0,why:'العنوان معلومة عن الصفحة وليس جزءاً من محتواها، فمكانه الرأس.'},
+ ch:{t:'مستند كامل',task:'اكتب مستنداً يبدأ بـ doctype، ووسم html له lang، وفي الرأس title غير فارغ، وفي الجسم h1.',start:'',chk:(d,v)=>/<!doctype html>/i.test(v)&&/<html[^>]*lang=/i.test(v)&&d.title.trim()&&d.querySelector('body h1'),hint:'تأكد من وجود: doctype، وhtml مع lang، وhead مع title فيه نص، وbody مع h1.'}},
+{id:'weblist',n:'القوائم والروابط',en:'Lists & Links',ic:'☰',w:'web',
+ problem:'تريد قائمة مواد دراسية، وبعضها رابط ينقل إلى صفحة أخرى. كيف تعبّر عن ذلك؟',
+ start:'<h2>موادي</h2>\n<ul>\n  <li>بايثون</li>\n  <li><a href="https://claude.ai">رابط تجريبي</a></li>\n</ul>',
+ explain:`${T('قائمة غير مرتبة','Unordered List')} تُكتب بالوسم ul، وكل عنصر فيها بالوسم li. و${T('الرابط','Link')} هو الوسم a مع الخاصية href التي تحدد الوجهة. ويمكن أن يوجد وسم داخل وسم.`,
+ code:'<ul>\n  <li>عنصر</li>\n</ul>',
+ q:{q:'أي وسم يصنع قائمة نقطية؟',o:['&lt;ul&gt;','&lt;li&gt;','&lt;a&gt;','&lt;p&gt;'],a:0,why:'ul تحمل القائمة كلها، وli تمثل عنصراً واحداً فيها.'},
+ ch:{t:'قائمة مواد',task:'اصنع قائمة ul فيها ثلاثة عناصر li على الأقل، أحدها رابط a له href.',start:'<ul>\n\n</ul>',chk:d=>d.querySelectorAll('ul li').length>=3&&d.querySelector('a[href]'),hint:'كرّر <li>نص</li> ثلاث مرات داخل ul، واجعل أحدها <a href="...">نص</a>.'}},
+{id:'webcss',n:'التنسيق',en:'CSS',ic:'✦',w:'web',
+ problem:'الصفحة تعمل لكنها بلا لون ولا شخصية. كيف تغيّر مظهر العنوان؟',
+ start:'<style>\n  h1 { color: teal; font-size: 40px; }\n</style>\n<h1>أهلاً</h1>\n<p>جرّب تغيير اللون والحجم.</p>',
+ explain:`${T('المُحدّد','Selector')} يختار العنصر، ثم تكتب خصائصه بين { } على شكل اسم: قيمة. فـ ${T('CSS','CSS')} تصف المظهر، وHTML تصف المعنى، وهذا الفصل يجعل تغيير الشكل سهلاً.`,
+ code:'p { color: red; }',
+ q:{q:'في القاعدة h1 { color: red; } ما هو المُحدّد؟',o:['h1','color','red','{ }'],a:0,why:'المِحدّد هو ما يسبق القوسين، وهو العنصر الذي تنسّقه.'},
+ ch:{t:'لوّن الفقرات',task:'اكتب قاعدة داخل style تغيّر لون الوسم p، وأضف فقرة واحدة على الأقل.',start:'<style>\n\n</style>\n<p>نص تجريبي</p>',chk:d=>{const css=[...d.querySelectorAll('style')].map(s=>s.textContent).join('');const sh=new CSSStyleSheet();sh.replaceSync(css);return d.querySelector('p')&&[...sh.cssRules].some(r=>r.selectorText==='p'&&r.style.color)},hint:'اكتب داخل style: p { color: blue; }'}},
+{id:'webbox',n:'المسافات والحدود',en:'Box Model',ic:'▢',w:'web',
+ problem:'وضعت نصاً داخل مربع ملوّن فالتصق بحافته ولم يتنفّس، والمربعان المجاوران ملتصقان ببعض. كيف تتحكم بالمسافات؟',
+ start:'<style>\n  .card { padding: 20px; border: 3px solid teal; margin: 16px; background: #eef; }\n</style>\n<div class="card">بطاقة أولى</div>\n<div class="card">بطاقة ثانية</div>',
+ explain:`كل عنصر صندوق من أربع طبقات من الداخل إلى الخارج: المحتوى، ثم ${T('الحشو','Padding')} (مسافة داخل الإطار)، ثم ${T('الحد','Border')}، ثم ${T('الهامش','Margin')} (مسافة خارجه). الحشو يتنفّس به محتواه، والهامش يبعد جيرانه.`,
+ code:'.card {\n  padding: 20px;   /* داخل */\n  border: 2px solid;\n  margin: 16px;    /* خارج */\n}',
+ q:{q:'تريد مسافة بين النص وحدود المربع من الداخل. أي خاصية تستخدم؟',o:['padding','margin','border','width'],a:0,why:'padding مسافة داخلية بين المحتوى والحد، أما margin فخارج الحد.'},
+ ch:{t:'بطاقة منسّقة',task:'أنشئ عنصراً بالفئة card وأعطه padding وborder وmargin جميعاً في قاعدة style.',start:'<style>\n\n</style>\n<div class="card">نص</div>',chk:d=>d.querySelector('.card')&&cssr(d).some(r=>r.selectorText==='.card'&&r.style.padding&&r.style.margin&&(r.style.border||r.style.borderTopWidth)),hint:'اكتب: .card { padding: 20px; border: 2px solid; margin: 16px; }'}},
+{id:'webflex',n:'التخطيط بـ Flexbox',en:'Flexbox',ic:'▤',w:'web',
+ problem:'تريد ثلاث بطاقات جنباً إلى جنب بدل أن تتراص تحت بعضها، وتنتقل لسطر جديد على الجوال. كيف؟',
+ start:'<style>\n  .row { display: flex; gap: 12px; flex-wrap: wrap; }\n  .row div { padding: 16px; background: #def; flex: 1 1 120px; }\n</style>\n<div class="row">\n  <div>١</div><div>٢</div><div>٣</div>\n</div>',
+ explain:`عند كتابة display: flex على الحاوية تصبح أبناؤها في صف واحد. وgap تضع مسافة بينهم، وflex-wrap تسمح بانتقالهم لسطر جديد إذا ضاق المكان، وjustify-content توزّعهم أفقياً. هذا أساس تصميم ${T('المواقع المتجاوبة','Responsive Design')}.`,
+ code:'.row {\n  display: flex;\n  gap: 12px;\n}',
+ q:{q:'ما الخاصية التي تجعل الحاوية تصفّ أبناءها بجانب بعض؟',o:['display: flex','position: flex','float: both','margin: flex'],a:0,why:'display: flex تحوّل الحاوية إلى تخطيط مرن يصفّ أبناءها في صف.'},
+ ch:{t:'ثلاث بطاقات',task:'أنشئ حاوية بالفئة row بخاصية display flex، تحوي ثلاثة عناصر div على الأقل.',start:'<style>\n\n</style>\n<div class="row">\n\n</div>',chk:d=>d.querySelectorAll('.row>div').length>=3&&cssr(d).some(r=>r.selectorText==='.row'&&r.style.display==='flex'),hint:'اكتب .row { display: flex; } ثم ضع داخل الحاوية ثلاثة عناصر div.'}},
+{id:'webproj',n:'مشروع: بطاقة تعريف',en:'Project',ic:'★',w:'web',
+ problem:'حان وقت جمع ما تعلّمته: صفحة تعرّف بها نفسك، تعمل على الجوال والحاسوب، ويمكنك نشرها لترى ناس غيرك.',
+ start:'<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>عني</title>\n  <style>\n    body { font-family: sans-serif; margin: 0; background: #f4f6f8; }\n    .card { max-width: 420px; margin: 24px auto; padding: 24px; background: white; border-radius: 12px; }\n  </style>\n</head>\n<body>\n  <div class="card">\n    <h1>اسمك</h1>\n    <p>نبذة عنك.</p>\n  </div>\n</body>\n</html>',
+ explain:`المشروع ليس كتابة كود مباشرة، بل خطوات: خطط ماذا تريد أن تظهر، ثم ابنِ الهيكل، ثم المحتوى، ثم التنسيق، ثم اختبر على أحجام مختلفة. استخدمنا max-width بدل عرض ثابت لتتقلص البطاقة على الشاشات الصغيرة، وmeta viewport ليعرض الجوال الصفحة بحجمها الحقيقي.`,
+ code:'1. خطّط  2. هيكل  3. محتوى\n4. نسّق  5. اختبر على أحجام مختلفة  6. حسّن',
+ q:{q:'لماذا نستخدم max-width بدل width ثابت للبطاقة؟',o:['لتتقلص على الشاشات الصغيرة بدل أن تفيض','لتصبح أسرع','لتغيّر اللون','لا فرق بينهما'],a:0,why:'max-width حد أقصى فقط، فيبقى العنصر مرناً عندما تضيق الشاشة.'},
+ ch:{t:'أكمل مشروعك',task:'عدّل الصفحة لتحوي: عنواناً h1، وقائمة ul فيها ثلاث مهارات على الأقل، ورابطاً a، وقاعدة CSS للفئة card فيها padding وborder-radius.',start:'',chk:d=>d.querySelector('h1')&&d.querySelectorAll('ul li').length>=3&&d.querySelector('a[href]')&&cssr(d).some(r=>r.selectorText==='.card'&&r.style.padding&&r.style.borderRadius),hint:'انسخ الكود الأصلي من المحرر أعلاه وأضف إليه القائمة والرابط.'}}
+];
+const LAB=[
+{id:'labguess',n:'لعبة تخمين الرقم',en:'Guess',ic:'⚒',w:'py',inp:'30',
+ problem:'تريد لعبة يخبّئ فيها الحاسوب رقماً وتخمّنه أنت، وبعد كل تخمين يقول لك: أعلى أو أدنى أو صحيح. ما القطع الصغيرة التي تتكوّن منها اللعبة؟',
+ start:'secret = 42\nguess = int(input())\nif guess == secret:\n    print("correct")\nelif guess > secret:\n    print("lower")\nelse:\n    print("higher")',
+ explain:`المشروع الجيد يُبنى قطعة قطعة: (١) رقم سري، (٢) قراءة التخمين، (٣) مقارنة بثلاث حالات، (٤) تكرار حتى الفوز. أنت اليوم تتقن القطعة الثالثة بالتحدي، ثم تضيف الحلقة بنفسك. هذا ما نسميه ${T('تقسيم المشكلة','Decomposition')}.`,
+ code:'1. secret\n2. input guess\n3. compare\n4. repeat',
+ q:{q:'السر 50 والتخمين 80. بماذا تنصح اللاعب؟',o:['lower','higher','correct','لا شيء'],a:0,why:'التخمين أكبر من السر، فينبغي أن ينزل اللاعب بتخمينه.'},
+ deep:['طوّرها: استبدل الرقم الثابت بـ random.randint(1, 100) من وحدة random.','أضف حلقة while تتوقف عند التخمين الصحيح، وعدّاداً لعدد المحاولات.','تحدٍّ إضافي: حدّد سبع محاولات فقط واطبع رسالة خسارة.','فكّر: لو كان المدى من 1 إلى 1000، كم محاولة يحتاج لاعب ذكي؟ (تلميح: البحث الثنائي).'],
+ ch:{t:'مُقيّم التخمين',task:'اقرأ سطراً فيه رقمان: السر ثم التخمين. اطبع correct إن تساويا، وإلا lower إن كان التخمين أكبر، وإلا higher.',start:'secret, guess = input().split()\nsecret = int(secret)\nguess = int(guess)\n# أكمل',tests:[['50 30','higher'],['50 80','lower'],['7 7','correct']],hint:'قارن guess بـ secret بثلاث حالات: ==، ثم >، ثم else.'}},
+{id:'labtip',n:'حاسبة تقسيم الفاتورة',en:'Bill Split',ic:'⚒',w:'py',inp:'100 4 10',
+ problem:'خرجتم أربعة أصدقاء إلى مطعم والفاتورة 100، وتريدون إضافة بقشيش 10% وتقسيمها بالتساوي. تحسبونها يدوياً وتخطئون في كل مرة.',
+ start:'total, people, tip = input().split()\ntotal = int(total)\npeople = int(people)\ntip = int(tip)\nfinal = total * (100 + tip) / 100\nprint(final / people)',
+ explain:`الحاسبة الجيدة تفصل بين ${T('المدخلات','Input')} والمعالجة والمخرجات. ولاحظ أن القسمة / تعطي عدداً عشرياً ${T('Float','Float')} حتى لو كانت الأعداد صحيحة، أما // فتسقط الكسر.`,
+ code:'/    # قسمة عشرية\n//   # قسمة صحيحة\n%    # الباقي',
+ q:{q:'ما ناتج 7 // 2 في بايثون؟',o:['3.5','3','4','1'],a:1,why:'// قسمة صحيحة تُسقط الكسر: 7 ÷ 2 = 3.5 فتصبح 3.'},
+ deep:['ماذا لو كتب المستخدم صفراً لعدد الأشخاص؟ يقع ZeroDivisionError. فكّر كيف تحمي برنامجك بشرط.','دوّر الناتج لخانتين بـ round(x, 2) لتعرض مبلغاً مالياً مقروءاً.','طوّر: اعرض ثلاثة أسطر: الإجمالي مع البقشيش، ونصيب الفرد، والبقشيش وحده.','فكرة: حوّله إلى دالة split_bill(total, people, tip) تعيد النتيجة لتعيد استخدامها.'],
+ ch:{t:'قسّم الفاتورة',task:'اقرأ المبلغ وعدد الأشخاص ونسبة البقشيش، واطبع نصيب الشخص الواحد.',start:'total, people, tip = input().split()\n# أكمل الحساب',tests:[['100 4 10','27.5'],['80 2 25','50.0']],hint:'حوّل الأرقام بـ int ثم: المبلغ × (100 + البقشيش) ÷ 100 ÷ عدد الأشخاص.'}},
+{id:'labvowel',n:'عدّاد حروف العلّة',en:'Text Analyzer',ic:'⚒',w:'py',inp:'programming',
+ problem:'تريد معرفة عدد حروف العلّة في كلمة، وهذه أساس تطبيقات تحليل النصوص. كيف تتفقّد كل حرف على حدة؟',
+ start:'word = input()\ncount = 0\nfor ch in word:\n    if ch in "aeiou":\n        count = count + 1\nprint(count)',
+ explain:`يمكنك المرور على النص حرفاً حرفاً بحلقة for لأن ${T('النص','String')} سلسلة مرتّبة مثل القائمة. والعامل in يسأل: هل هذا العنصر موجود في هذه المجموعة؟ وتجمع هنا ثلاثة أفكار: حلقة، وشرط، ومتغير عدّاد.`,
+ code:'for ch in "abc":\n    print(ch)',
+ q:{q:'ما قيمة count بعد المرور على الكلمة "cat" بشرط ch in "aeiou"؟',o:['0','1','2','3'],a:1,why:'فقط الحرف a حرف علّة في هذه الكلمة.'},
+ deep:['حالة الأحرف مهمة: A ليست a. لذلك نحوّل النص إلى أحرف صغيرة بـ lower().','طوّر: عدّ كل حرف على حدة بقاموس dict، وهو مفهوم ستقابله في المسار المتقدم.','جرّب: اعكس الكلمة بـ word[::-1] واختبر هل هي متناظرة مثل level.','فكرة مشروع: حلّل جملة كاملة واطبع الكلمة الأطول.'],
+ ch:{t:'حروف العلّة',task:'اقرأ كلمة واطبع عدد حروف العلّة فيها (a e i o u) بغض النظر عن حالة الأحرف.',start:'word = input()\n# أكمل',tests:[['Programming','3'],['rhythm','0'],['AEIOU','5']],hint:'حوّل الكلمة إلى أحرف صغيرة بـ lower() قبل الفحص.'}},
+{id:'labsite',n:'معرض أعمالك',en:'Portfolio',ic:'⚒',w:'web',
+ problem:'تريد صفحة تعرض مشاريعك في بطاقات، تتراصف جنباً إلى جنب على الحاسوب وتنزل تحت بعضها على الجوال. كيف تجعل التصميم يتكيّف؟',
+ start:'<style>\n  .grid { display: flex; gap: 12px; flex-wrap: wrap; }\n  .project { flex: 1 1 160px; padding: 16px; border: 2px solid teal; border-radius: 10px; }\n  @media (max-width: 500px) { .project { flex-basis: 100%; } }\n</style>\n<h2>أعمالي</h2>\n<div class="grid">\n  <div class="project"><h3>مشروع ١</h3><p>وصف قصير</p></div>\n  <div class="project"><h3>مشروع ٢</h3><p>وصف قصير</p></div>\n</div>',
+ explain:`التصميم المتجاوب يعني أن الصفحة تعيد ترتيب نفسها بحسب الشاشة. أداته الأساسية ${T('استعلام الوسائط','Media Query')} الذي يطبّق قواعد معيّنة فقط عند شرط مثل عرض الشاشة.`,
+ code:'@media (max-width: 500px) {\n  .project { flex-basis: 100%; }\n}',
+ q:{q:'متى تُطبّق قواعد @media (max-width: 500px)؟',o:['عندما يكون عرض الشاشة 500 بكسل أو أقل','عندما يزيد العرض عن 500','دائماً','عند الضغط على زر'],a:0,why:'max-width حد أقصى للعرض، فتنطبق القواعد ما دام العرض أقل من القيمة أو يساويها.'},
+ deep:['اختبر على جوالك فعلاً لا بتصغير النافذة فقط، فاللمس يكشف مشاكل لا تراها على الحاسوب.','نهج «الجوال أولاً»: اكتب تصميم الشاشة الصغيرة أولاً ثم وسّعه بـ min-width.','أضف صوراً لمشاريعك بوسم img مع الخاصية alt الوصفية لسهولة الوصول.','انشر الصفحة وضع رابطها في سيرتك الذاتية: هذا أول مشروع تعرضه على الناس.'],
+ ch:{t:'معرض متجاوب',task:'أنشئ حاوية grid بها ثلاث بطاقات project على الأقل، وأضف قاعدة media واحدة على الأقل داخل style.',start:'<style>\n\n</style>\n<div class="grid">\n\n</div>',chk:d=>d.querySelectorAll('.grid .project').length>=3&&cssr(d).some(r=>r.media),hint:'ضع ثلاثة عناصر div بالفئة project داخل grid، ثم اكتب @media (max-width: 500px) { ... } داخل style.'}},
+{id:'labcaesar',n:'شفرة قيصر',en:'Caesar Cipher',ic:'⚒',w:'py',inp:'abc 1',
+ problem:'تريد أن تكتب رسالة لصديقك بحيث لا يفهمها من يراها عن بعد. أقدم طريقة في التاريخ: إزاحة كل حرف عدداً ثابتاً من الحروف.',
+ start:'text, k = input().split()\nk = int(k)\nout = ""\nfor ch in text:\n    out = out + chr((ord(ch) - 97 + k) % 26 + 97)\nprint(out)',
+ explain:`كل حرف له رقم داخل الحاسوب: ord تعطيك الرقم، وchr تعيده حرفاً. نطرح 97 (رقم a) لنحصل على موضعه من 0 إلى 25، نضيف الإزاحة، ثم العامل % 26 يجعله يلتفّ من z إلى a.`,
+ code:'ord("a")   # 97\nchr(98)    # "b"',
+ q:{q:'ما الحرف الناتج عن إزاحة الحرف x بمقدار 3؟',o:['a','b','z','c'],a:0,why:'x ثم y ثم z ثم نعود إلى a: الالتفاف هو سبب استخدام الباقي %.'},
+ deep:['هذه الشفرة سهلة الكسر: يكفي تجربة الـ 25 إزاحة. لذلك تعتمد التطبيقات الحديثة على خوارزميات رياضية أقوى بكثير.','طوّر: فك التشفير بإزاحة سالبة، وتعامل مع المسافات والأحرف الكبيرة باستخدام isalpha().','جرّب: اطبع كل الإزاحات الممكنة لنص مشفّر وابحث بعينك عن الجملة المقروءة.'],
+ ch:{t:'شفّر كلمة',task:'اقرأ كلمة بأحرف صغيرة ثم مسافة ثم رقم الإزاحة، واطبع الكلمة المشفّرة.',start:'text, k = input().split()\nk = int(k)\n# أكمل',tests:[['abc 1','bcd'],['xyz 3','abc'],['hello 0','hello']],hint:'امرّ على الأحرف بحلقة وابنِ الناتج بـ chr((ord(ch) - 97 + k) % 26 + 97).'}},
+{id:'labavg',n:'مفكرة الدرجات',en:'Grade Book',ic:'⚒',w:'py',inp:'80 90 70',
+ problem:'عندك درجات عدة مواد وتريد متوسطها وتقديراً حرفياً مثل A وB. كيف تجمع القوائم والشروط في برنامج واحد؟',
+ start:'nums = [int(x) for x in input().split()]\navg = sum(nums) // len(nums)\nif avg >= 90:\n    grade = "A"\nelif avg >= 80:\n    grade = "B"\nelse:\n    grade = "C"\nprint(avg, grade)',
+ explain:`هذا مشروع يجمع أربع أفكار: قائمة، وتحويل نوع، ومعادلة، وشروط متسلسلة. التعبير [int(x) for x in ...] اختصار أنيق يبني قائمة جديدة من قائمة قديمة بسطر واحد.`,
+ code:'nums = [int(x) for x in ["1","2"]]   # [1, 2]',
+ q:{q:'لماذا نرتّب شروط elif من الأعلى إلى الأدنى؟',o:['لأن أول شرط صحيح هو الذي يُنفّذ فقط','لتسريع الحاسوب','لا فرق','لأنها قاعدة اللغة فقط'],a:0,why:'لو بدأت بـ avg >= 60 لأخذ كل من حصل على 95 تقدير الدرجة الأدنى.'},
+ deep:['جرّب قلب ترتيب الشروط ولاحظ كيف تتغيّر النتائج: هذا خطأ منطقي من النوع الخفي.','طوّر: اطبع أعلى درجة وأدناها بـ max وmin.','فكرة: استخدم قاموساً لربط كل مادة بدرجتها.'],
+ ch:{t:'احسب التقدير',task:'اقرأ درجات بينها فراغ، واطبع المتوسط (قسمة صحيحة) ثم مسافة ثم التقدير: A لـ 90 فأكثر، B لـ 80، C لـ 70، D لـ 60، وإلا F.',start:'nums = [int(x) for x in input().split()]\navg = sum(nums) // len(nums)\n# أكمل: حدّد التقدير ثم اطبع',tests:[['80 90 70','80 B'],['95 100 90','95 A'],['50 40 60','50 F']],hint:'ابدأ من الأعلى: >= 90 ثم 80 ثم 70 ثم 60 وإلا F، واطبع print(avg, grade).'}}
+];
+const day=()=>{const t=new Date().toISOString().slice(0,10);if(S.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?(S.streak||0)+1:1;S.last=t};
+const nextL=()=>L.find((l,i)=>isOpen(i)&&!(S.d[l.id]&&(l.ch?S.d[l.id].c:S.d[l.id].q)))||L[0];
+function hud(){const dn=l=>S.d[l.id]&&(l.ch?S.d[l.id].c:S.d[l.id].q);const done=PATHS.reduce((n,p)=>n+(p.l?p.l.filter(dn).length:0),0);const B=[['✦','أول شرارة',S.pts>0],['🔥','٣ أيام متتالية',(S.streak||0)>=3],['⚔','أول تحدٍّ',PATHS.some(p=>p.l&&p.l.some(l=>S.d[l.id]&&S.d[l.id].c))],['▶','بايثون مكتمل',PY.every(dn)],['❖','باني ويب',WEB.every(dn)],['⚒','صانع مشاريع',LAB.every(dn)],['♛','عالِم',S.pts>=200]];return `<div class="stats"><span>🔥 <b>${S.streak||0}</b> يوم متتالٍ</span><span>◆ <b>${S.pts}</b> نقطة</span><span>✓ <b>${done}</b> درس منجز</span></div><div class="bdg">${B.map(b=>`<span class="${b[2]?'on':''}" title="${b[1]}"><i>${b[0]}</i>${b[1]}</span>`).join('')}</div>`}
+const SCENEold=(()=>{let b='',w='',s='';[70,110,90,135,100,120,85,105,75].forEach((h,i)=>{const x=20+i*40;b+=`<rect x="${x}" y="${200-h}" width="30" height="${h}" rx="2"/>`;for(let y=200-h+12;y<188;y+=18)for(let c=0;c<2;c++)w+=`<rect class="wn" x="${x+6+c*12}" y="${y}" width="6" height="8" style="animation-delay:${((i*7+y+c*3)%9)/3}s"/>`});for(let i=0;i<26;i++)s+=`<circle class="tw" cx="${(i*53)%400}" cy="${(i*37)%90+6}" r="${i%3?0.9:1.4}" style="animation-delay:${(i%7)/2}s"/>`;return `<svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g>${s}</g><path class="moon" d="M350 28a22 22 0 1 0 14 38a17 17 0 1 1-14-38z"/><g class="city">${b}</g><g>${w}</g></svg>`+['{ }','&lt;/&gt;','&gt;_','[ ]','λ','=&gt;'].map((t,i)=>`<span class="gl" style="--x:${8+i*15}%;--d:${i*1.7}s">${t}</span>`).join('')})();
+new MutationObserver(()=>{const h=document.querySelector('.hero');if(h&&!h.dataset.d){h.dataset.d=1;h.insertAdjacentHTML('afterbegin',SCENE2)}}).observe(app,{childList:true});
+const mascot=m=>{const E=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${c}"/>`,P='var(--pri)';const mouth=m==='happy'?E(11,14,10,1,P)+E(12,15,8,2,P):m==='sad'?E(12,15,8,1,P)+E(11,16,1,1,P)+E(20,16,1,1,P):E(12,15,8,1,P)+E(11,14,1,1,P)+E(20,14,1,1,P);return `<svg class="mc" viewBox="0 0 32 32" shape-rendering="crispEdges" role="img" aria-label="كُدّو"><g class="fl">${E(2,1,28,24,'#4a4f78')}${E(3,2,26,22,'#d6d9e8')}${E(5,4,22,17,'#8f95b8')}${E(6,5,20,15,'#10142e')}${E(7,6,18,13,'#14304a')}<g class="ey">${E(11,9,2,4,P)}${E(19,9,2,4,P)}</g>${mouth}${E(23,22,3,1,'#7ee787')}${E(12,25,8,3,'#8f95b8')}${E(7,28,18,3,'#d6d9e8')}${E(7,31,18,1,'#4a4f78')}</g></svg>`};
+const SCENE2=(()=>{const R=(x,y,w,h,c,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"${s?` style="${s}"`:''}/>`;let o='<g class="sg">';for(let i=0;i<30;i++)o+=R((i*61)%236,(i*29)%46+4,i%4?2:3,i%4?2:3,'st',`animation-delay:${(i%6)/2}s`);o+='</g>';[[198,8,8,2],[194,10,16,2],[192,12,20,8],[194,20,16,2],[198,22,8,2]].forEach(a=>o+=R(...a,'cel'));[[10,14,0],[90,24,-25],[160,10,-45]].forEach(([x,y,d])=>{o+=`<g class="cld" style="animation-delay:${d}s">`+R(x+4,y,12,4,'')+R(x,y+4,24,4,'')+R(x+6,y+8,14,2,'')+'</g>'});const hills=(b,a,f,c)=>{for(let x=0;x<240;x+=4){const h=Math.round((a+a*.5*Math.sin(x/f)+a*.3*Math.sin(x/(f/2.3)))/4)*4;o+=R(x,b-h,4,h+2,c)}};hills(76,16,19,'m1');hills(84,9,13,'m2');[[20,38],[52,54],[96,44],[128,62],[170,48],[206,40]].forEach(([x,h],i)=>{o+=R(x,92-h,10,h,'td')+R(x+8,92-h,2,h,'td2')+R(x-1,90-h,12,2,'td2');for(let y=92-h+6;y<86;y+=8)o+=R(x+2,y,2,3,'wn',`animation-delay:${((i*5+y)%9)/3}s`)+R(x+6,y,2,3,'wn',`animation-delay:${((i*3+y+2)%9)/3}s`)});[60,188].forEach(x=>{o+=R(x,68,2,24,'tr')+R(x-7,66,16,2,'pl')+R(x-5,64,12,2,'pl')+R(x-9,68,6,2,'pl')+R(x+5,68,6,2,'pl')+R(x-3,62,6,2,'pl')});o+=R(0,90,240,10,'gr')+R(0,90,240,2,'gr2');for(let i=0;i<16;i++)o+=R(i*15+3,86,2,4,'gt',`animation-delay:${(i%4)/2}s`)+(i%3==0?R(i*15+9,88,2,2,'fw'):'');return `<svg class="sky" viewBox="0 0 240 100" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`})();
+const PYA=[
+{id:'pydict',n:'القواميس',en:'Dictionaries',ic:'✶',w:'py',
+ problem:'تريد عدّ تكرار كل كلمة في جملة. القائمة تحفظ ترتيباً لكنها لا تربط كلمة بعددها. كيف تربط اسماً بقيمة؟',
+ start:'counts = {}\nfor w in "a b a c a b".split():\n    counts[w] = counts.get(w, 0) + 1\nprint(counts["a"])',
+ explain:`${T('القاموس','Dictionary')} مجموعة أزواج «مفتاح: قيمة». تبحث بالمفتاح فتجد القيمة فوراً بدل المرور على كل العناصر. ودالة get تعيد قيمة افتراضية إن لم يوجد المفتاح، فلا ينهار برنامجك.`,
+ code:'ages = {"سارة": 12}\nages["سارة"]        # 12\nages.get("علي", 0)   # 0',
+ q:{q:'إذا كان counts = {"a": 2}، فماذا تعطي counts.get("z", 0)؟',o:['0','None','خطأ KeyError','2'],a:0,why:'المفتاح z غير موجود، فتعيد get القيمة الافتراضية التي أعطيتها.'},
+ deep:['counts["z"] بدل get يرمي KeyError إن لم يوجد المفتاح. اختر الأسلوب حسب ما تريد: انهيار صريح أم قيمة افتراضية.','المفاتيح يجب أن تكون ثابتة مثل النصوص والأرقام، لا قوائم.','جرّب: اطبع counts.items() وانظر كيف ترتبت الأزواج، ثم امرّ عليها بحلقة for.'],
+ ch:{t:'أكثر كلمة تكراراً',task:'اقرأ جملة (كلمات بينها فراغ) واطبع عدد مرات تكرار أكثر كلمة تكراراً.',start:'words = input().split()\ncounts = {}\n# أكمل',tests:[['a b a','2'],['x y z','1'],['go go go stop','3']],hint:'ابنِ قاموس العدّ بالطريقة المعروضة ثم اطبع max(counts.values()).'}},
+{id:'pytry',n:'معالجة الأخطاء',en:'try / except',ic:'⚠',w:'py',inp:'abc',
+ problem:'برنامجك ينهار حين يكتب المستخدم حروفاً بدل رقم. كيف تجعله يتصرف بلباقة بدل الانهيار؟',
+ start:'text = input()\ntry:\n    n = int(text)\n    print("number:", n)\nexcept ValueError:\n    print("invalid")',
+ explain:`${T('الاستثناء','Exception')} حدث غير متوقع يوقف البرنامج. try تجرّب الكود الخطر، وexcept تلتقط نوعاً محدداً من الخطأ وتتصرف. التقط النوع المحدد (ValueError) لا كل شيء، حتى لا تخفي أخطاءً حقيقية.`,
+ code:'try:\n    risky()\nexcept ValueError:\n    handle()',
+ q:{q:'أي كتلة تُنفّذ إذا حدث ValueError داخل try؟',o:['except','try مرة ثانية','if','لا شيء'],a:0,why:'except هي الكتلة التي تلتقط الخطأ المحدد وتعالجه.'},
+ deep:['لا تكتب except بلا نوع: ستخفي أخطاءك الحقيقية وتصعّب التنقيح.','المبرمج الجيد يتوقع أن المستخدم سيخطئ، ويجعل برنامجه يستقبل ذلك بهدوء.','جرّب: اجعل البرنامج يعيد السؤال بحلقة while حتى يكتب المستخدم رقماً صحيحاً.'],
+ ch:{t:'قراءة آمنة',task:'اقرأ مدخلاً: إن كان رقماً صحيحاً اطبع ضعفه، وإلا اطبع invalid.',start:'text = input()\n# استخدم try وexcept',tests:[['4','8'],['abc','invalid'],['-3','-6']],hint:'ضع int داخل try واطبع invalid داخل except ValueError.'}},
+{id:'pyclass',n:'الفئات والكائنات',en:'Classes',ic:'⚙',w:'py',inp:'Rex',
+ problem:'عندك عدة كلاب لكل منها اسم، ولها نفس السلوك. هل تنشئ متغيرات ودوال منفصلة لكل كلب؟',
+ start:'class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return self.name + " says woof"\n\nd = Dog(input())\nprint(d.speak())',
+ explain:`${T('الفئة','Class')} قالب يجمع البيانات (الخصائص) والسلوك (الدوال) معاً. وكل ${T('كائن','Object')} نسخة منها ببياناتها الخاصة. وself يشير إلى الكائن نفسه الذي تتعامل معه.`,
+ code:'class Dog:\n    def speak(self): ...\n\nrex = Dog()',
+ q:{q:'ما دور self داخل دوال الفئة؟',o:['يشير إلى الكائن الحالي','اسم المتغير الوحيد المسموح','يحذف الكائن','يطبع النص'],a:0,why:'self يمكّن الدالة من الوصول إلى بيانات الكائن الذي استدعيتها عليه.'},
+ deep:['الدالة __init__ تعمل تلقائياً عند إنشاء كائن جديد، وهي مكان ضبط البيانات الأولية.','البرمجة الكائنية لا تضيف قدرات جديدة، لكنها تنظّم الكود الكبير حتى لا يتشابك.','جرّب: أنشئ كلبين باسمين مختلفين وتأكد أن كلاً منهما يحتفظ باسمه الخاص.'],
+ ch:{t:'فئة العدّاد',task:'أكمل الفئة Counter بدالة inc تزيد العدّاد واحداً، ثم اقرأ n واستدع inc عدد n مرة، واطبع القيمة.',start:'class Counter:\n    def __init__(self):\n        self.value = 0\n    # أضف الدالة inc\n\nn = int(input())\nc = Counter()\n# كرّر الاستدعاء\nprint(c.value)',tests:[['3','3'],['0','0']],hint:'اكتب def inc(self): ثم self.value = self.value + 1، واستدعها c.inc() داخل حلقة for.'}}
+];
+const GIT=[
+{id:'gitinit',n:'أول مستودع',en:'git init',ic:'⑂',w:'term',
+ cmds:{'git init':'Initialized empty Git repository in .git/','git status':'On branch main\nNo commits yet\nUntracked files:\n  index.html','git add .':'(لا مخرجات: جُهّزت الملفات للحفظ)','git commit -m':'[main a1b2c3d] تم حفظ اللقطة\n 1 file changed','git log --oneline':'a1b2c3d أول لقطة'},
+ problem:'عدّلت ملفات مشروعك عشرين مرة، ثم انكسر شيء ولا تذكر متى. تتمنى لو أن لكل مرحلة لقطة تعود إليها.',
+ explain:`${T('نظام التحكم بالإصدارات','Version Control')} يسجّل تاريخ مشروعك. ${T('المستودع','Repository')} هو المجلد الذي يتتبعه Git. وتمرّ التغييرات بثلاث مراحل: تعديل، ثم ${T('تجهيز','Staging')} بـ add، ثم ${T('إيداع','Commit')} بـ commit يحفظ لقطة دائمة برسالة تصف ما فعلت.`,
+ code:'git init\ngit add .\ngit commit -m "message"',
+ q:{q:'ما الأمر الذي يحفظ لقطة دائمة للملفات المجهّزة؟',o:['git commit','git add','git init','git status'],a:0,why:'add تجهّز الملفات، أما commit فيحفظها في التاريخ.'},
+ deep:['اكتب رسائل تصف السبب لا الشكل: «إصلاح حساب الضريبة» أفضل من «تعديل».','git status أكثر أمر ستستعمله: اقرأه قبل كل إيداع.','لا تُودِع كلمات السر ولا المفاتيح؛ استخدم ملف .gitignore لاستثنائها.'],
+ ch:{t:'سجّل أول لقطة',task:'اكتب أوامر Git بالترتيب (كل أمر في سطر): تهيئة مستودع، تجهيز كل الملفات، ثم إيداع برسالة.',start:'',seq:['git init','git add .','~git commit -m'],hint:'الترتيب: git init ثم git add . ثم git commit -m "رسالتك".'}},
+{id:'gitbranch',n:'الفروع والدمج',en:'branch / merge',ic:'⑂',w:'term',
+ cmds:{'git branch':'* main','git switch -c feature':"Switched to a new branch 'feature'",'git switch main':"Switched to branch 'main'",'git merge feature':'Updating a1b2c3d..e4f5a6b\nFast-forward\n index.html | 2 +-','git log --oneline':'e4f5a6b add feature\na1b2c3d first','git add .':'(جُهّزت الملفات)','git commit -m':'[feature e4f5a6b] تم حفظ اللقطة\n 1 file changed'},
+ problem:'تريد تجربة ميزة جديدة جريئة دون أن تعبث بنسختك الشغالة، وإن فشلت التجربة ترميها بلا أثر.',
+ explain:`${T('الفرع','Branch')} خط تطوير موازٍ: تجرّب فيه بحرية، ثم تدمجه (${T('دمج','Merge')}) إلى الفرع الرئيسي حين تطمئن. وإذا عدّل فرعان السطر نفسه حدث ${T('تعارض','Conflict')} وعليك حسمه بنفسك.`,
+ code:'git switch -c feature\n# اعمل وأودِع\ngit switch main\ngit merge feature',
+ q:{q:'ما فائدة إنشاء فرع جديد قبل تجربة ميزة؟',o:['العمل دون المساس بالنسخة المستقرة','لأن Git يمنع العمل على main','ليصبح المشروع أسرع','لحذف التاريخ'],a:0,why:'الفرع مساحة تجارب معزولة: تدمجها إن نجحت وتتركها إن فشلت.'},
+ deep:['سمّ الفروع بما تفعله: feature/login أفضل من test2.','التعارض ليس كارثة: افتح الملف، ستجد علامات &lt;&lt;&lt;&lt;&lt;&lt;&lt; و =======، اختر النسخة الصحيحة واحذف العلامات ثم أودع.','قاعدة ذهبية: فرع main يجب أن يبقى شغّالاً دائماً.'],
+ ch:{t:'تجربة ثم دمج',task:'أنشئ فرعاً باسم feature، جهّز الملفات وأودع، ثم عد إلى main وادمج الفرع.',start:'',seq:['git switch -c feature','git add .','~git commit -m','git switch main','git merge feature'],hint:'الترتيب: إنشاء الفرع، add، commit، العودة لـ main، ثم merge.'}},
+{id:'githubpush',n:'GitHub والمستودع البعيد',en:'GitHub',ic:'⑂',w:'term',
+ cmds:{'git remote add origin https://github.com/you/repo.git':'(تم ربط المستودع المحلي بعنوان GitHub)','git push -u origin main':'To https://github.com/you/repo.git\n * [new branch]      main -> main','git pull':'Already up to date.','git clone https://github.com/you/repo.git':"Cloning into 'repo'...\ndone."},
+ problem:'عندك مستودع على جهازك فقط. لو تعطّل الجهاز ضاع كل شيء، ولا يستطيع أحد مشاركتك العمل.',
+ explain:`${T('Git','Git')} أداة محلية على جهازك، أما ${T('GitHub','GitHub')} فموقع يستضيف مستودعاتك ليتشاركها الناس. ${T('المستودع البعيد','Remote')} نسخة على الإنترنت، تدفع إليها بـ push وتسحب منها بـ pull. و${T('الاستنساخ','Clone')} ينسخ مستودعاً كاملاً إلى جهازك.`,
+ code:'git remote add origin <url>\ngit push -u origin main',
+ q:{q:'ما الفرق الصحيح بين Git وGitHub؟',o:['Git أداة على جهازك وGitHub موقع يستضيف المستودعات','هما اسمان للشيء نفسه','Git موقع وGitHub أداة','GitHub لا يعمل بدون Git فقط'],a:0,why:'Git يعمل محلياً حتى بلا إنترنت، وGitHub خدمة استضافة وتعاون تتصل به.'},
+ deep:['لا تضع كلمة سرك داخل الأوامر ولا الملفات: يطلب GitHub رمز وصول شخصياً أو مفتاح SSH بدل كلمة المرور.','أنشئ ملف README.md يشرح مشروعك: هو واجهة مستودعك أمام الناس.','يمكنك نشر موقعك مجاناً من مستودع عبر GitHub Pages.','افتح مستودعات مبرمجين تحترمهم واقرأ كودهم: أفضل مدرسة مجانية.'],
+ ch:{t:'ارفع مشروعك',task:'اربط مستودعك بعنوان بعيد بالاسم origin ثم ادفع الفرع main إليه.',start:'',seq:['~git remote add origin ','~git push -u origin main'],hint:'الأول: git remote add origin مع العنوان، والثاني: git push -u origin main.'}},
+{id:'gitflow',n:'العمل الجماعي وPull Request',en:'Pull Request',ic:'⑂',w:'term',
+ cmds:{'git pull':'Already up to date.','git switch -c fix-typo':"Switched to a new branch 'fix-typo'",'git add .':'(جُهّزت الملفات)','git commit -m':'[fix-typo e4f5a6b] تم حفظ اللقطة\n 1 file changed','git push -u origin fix-typo':"remote: Create a pull request for 'fix-typo' on GitHub",'git status':'On branch fix-typo\nnothing to commit, working tree clean'},
+ problem:'تريد المساهمة في مشروع مفتوح المصدر لشخص آخر، أو يريد زميلك مراجعة تعديلك قبل أن يدخل المشروع الرئيسي.',
+ explain:`${T('طلب الدمج','Pull Request')} اقتراح تعديل تعرضه على صاحب المشروع ليراجعه ويناقشك ثم يدمجه. الدورة المعتادة: فرع جديد، إيداعات، دفع، ثم فتح طلب على GitHub. وللمساهمة في مشروع ليس لك تعمل ${T('نسخة','Fork')} أولاً.`,
+ code:'1. git switch -c fix\n2. عدّل وأودِع\n3. git push -u origin fix\n4. افتح Pull Request',
+ q:{q:'متى يُدمج الـ Pull Request عادةً؟',o:['بعد مراجعته وموافقة صاحب المشروع','فور رفعه تلقائياً','عند حذف الفرع','عند إغلاق الحاسوب'],a:0,why:'المراجعة جوهر العمل الجماعي: لا يدخل المشروع تغيير إلا بعد نظر شخص آخر.'},
+ deep:['اجعل كل Pull Request صغيراً يعالج شيئاً واحداً: المراجعون يحبونه وسيُقبل أسرع.','اقرأ ملف CONTRIBUTING.md في أي مشروع قبل المساهمة.','تقبّل الملاحظات بصدر رحب: المراجعة جزء من التعلّم لا نقد لشخصك.','ابدأ بمساهمات صغيرة: تصحيح خطأ إملائي في التوثيق مدخل شائع للمبتدئين.'],
+ ch:{t:'مساهمة كاملة',task:'نفّذ دورة المساهمة: حدّث نسختك، أنشئ فرع fix-typo، جهّز وأودع، ثم ادفع الفرع.',start:'',seq:['git pull','git switch -c fix-typo','git add .','~git commit -m','git push -u origin fix-typo'],hint:'ابدأ بـ pull ثم فرع جديد ثم add وcommit ثم push.'}}
+];
+const TOOLS=[
+['Python',[['VS Code','محرر مجاني خفيف مع إضافة Python الرسمية، اختيار ممتاز للبداية'],['Thonny','محرر من تصميم تعليمي: يعرض قيم المتغيرات أثناء التنفيذ'],['PyCharm','بيئة متكاملة قوية للمشاريع الكبيرة، لها نسخة مجانية']],[['venv','بيئة معزولة لكل مشروع حتى لا تتعارض مكتباتها'],['pip','مدير الحزم: pip install requests'],['Jupyter','دفاتر تجريبية للبيانات والتعلّم والعرض']],[['requests','إرسال طلبات HTTP وجلب بيانات من الإنترنت'],['pandas','تحليل الجداول والبيانات'],['NumPy','حسابات رقمية سريعة على مصفوفات'],['Matplotlib','رسم المخططات البيانية'],['Flask / Django','بناء مواقع وواجهات برمجية (API)'],['pytest','كتابة اختبارات تلقائية'],['BeautifulSoup','استخراج معلومات من صفحات HTML'],['pygame','ألعاب ثنائية الأبعاد']]],
+['الويب وJavaScript',[['VS Code','مع إضافة Live Server ترى صفحتك تتحدّث مباشرة'],['WebStorm','بيئة متكاملة للويب (تجارية)']],[['DevTools (F12)','أدوات المتصفح لفحص العناصر وتتبع الأخطاء'],['Node.js','تشغيل JavaScript خارج المتصفح'],['npm','مدير حزم JavaScript'],['Vite','أداة سريعة لبدء مشاريع الويب الحديثة']],[['React','بناء واجهات تفاعلية من مكوّنات'],['Vue','إطار واجهات بسيط التعلم'],['Tailwind CSS','تنسيق سريع بفئات جاهزة'],['Express','خادم ويب بسيط على Node.js'],['TypeScript','JavaScript مع أنواع تكشف الأخطاء مبكراً']]],
+['Java',[['IntelliJ IDEA','من أفضل بيئات Java، وله نسخة مجانية'],['VS Code','مع حزمة إضافات Java الرسمية'],['Eclipse','بيئة مجانية قديمة ومستقرة']],[['JDK','حزمة التطوير: المترجِم والآلة الافتراضية (مثل OpenJDK)'],['Maven / Gradle','بناء المشروع وإدارة المكتبات']],[['Spring Boot','أشهر إطار لبناء خوادم وخدمات ويب'],['JUnit','اختبارات الوحدات'],['Jackson / Gson','قراءة وكتابة JSON'],['JavaFX','واجهات سطح المكتب']]],
+['C++',[['VS Code','مع إضافة C/C++ الرسمية'],['Visual Studio','بيئة متكاملة قوية على ويندوز (Community مجانية)'],['CLion','بيئة من JetBrains تدعم CMake']],[['g++ / clang','المترجِمات الأشهر'],['CMake','نظام بناء للمشاريع الكبيرة'],['vcpkg / Conan','مديرا حزم للمكتبات']],[['STL','المكتبة القياسية: vector وmap وsort...'],['Boost','مجموعة مكتبات مساعدة واسعة'],['Qt','واجهات رسومية لسطح المكتب'],['SDL / SFML','ألعاب ورسوم وصوت']]],
+['Rust',[['VS Code','مع إضافة rust-analyzer للإكمال وكشف الأخطاء'],['RustRover','بيئة JetBrains لـ Rust']],[['rustup','يثبّت المترجِم ويدير الإصدارات'],['cargo','أداة واحدة للبناء والحزم والاختبار'],['clippy','يقترح تحسينات على كودك']],[['serde','تحويل البيانات إلى JSON ومنه'],['tokio','برمجة غير متزامنة'],['clap','بناء أدوات سطر الأوامر'],['axum / actix-web','بناء خوادم ويب']]]
+];
+function tools(i=0){const t=TOOLS[i],S3=['المحررات وبيئات التطوير','بيئة التشغيل والأدوات','المكتبات الشهيرة ووظائفها'];app.innerHTML=`<p><a href="#">← الرحلة</a></p><h1 class="cart">دليل الأدوات</h1><p class="fb">اختر لغتك لترى المحررات والبيئات والمكتبات الأشهر ولماذا تُستخدم. نصيحة: لا تبدأ بكل شيء، اختر محرراً واحداً ولغة واحدة ثم توسّع.</p><div class="row tabs">${TOOLS.map((x,k)=>`<button class="btn ${k===i?'':'alt'}" data-k="${k}">${x[0]}</button>`).join('')}</div>${[1,2,3].map(n=>`<h2>${S3[n-1]}</h2><div class="g">${t[n].map(([a,b])=>`<div class="gd"><b><bdi dir="ltr">${a}</bdi></b> — ${b}</div>`).join('')}</div>`).join('')}<p class="fb" style="margin-top:20px">تتغيّر الأدوات وإصداراتها وتراخيصها باستمرار، فتحقّق من الموقع الرسمي لكل أداة قبل التثبيت.</p>`;document.querySelectorAll('.tabs .btn').forEach(b=>b.onclick=()=>tools(+b.dataset.k))}
+function about(){app.innerHTML=`<p><a href="#">← الرحلة</a></p><section class="hero ab"><div class="pat"></div><div class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="sp"><rect x="24" y="24" width="72" height="72" rx="6"/><rect x="24" y="24" width="72" height="72" rx="6" transform="rotate(45 60 60)"/></g><text x="60" y="78" text-anchor="middle" class="kufi">ب</text></svg></div><h1 class="kufi">عبدالله محمد بامطرف</h1><p class="nick">✦ بريق ✦</p><p>مطوّر يمني من حضرموت، غيل باوزير، وصاحب منصة كودك لتعليم البرمجة بالعربية.</p></section><h2>تواصل معي</h2><div class="cts"><a class="ct" href="https://wa.me/967778147759" target="_blank" rel="noopener"><b>واتساب</b><bdi dir="ltr">+967 778147759</bdi></a><a class="ct" href="tel:+967778147759"><b>اتصال</b><bdi dir="ltr">+967 778147759</bdi></a><a class="ct" href="mailto:balnar420@gmail.com"><b>البريد</b><bdi dir="ltr">balnar420@gmail.com</bdi></a></div><h2>بطاقة تعريف</h2><div class="g"><div class="gd"><b>الاسم الكامل:</b> عبدالله محمد بامطرف</div><div class="gd"><b>الاسم الرمزي:</b> بريق</div><div class="gd"><b>الموطن:</b> اليمن، حضرموت، غيل باوزير</div><div class="gd"><b>المهنة:</b> مطوّر</div></div>`}
+const PC={o:'#0a0b2a',b:'var(--pri)',w:'#eaf2ff',y:'var(--gold)',E:'#0a0b2a',m:'#0a0b2a'};
+const MR=['.....yy.....','.....oo.....','..oooooooo..','.obbbbbbbbo.','yobwwwwwwboy','yobwEwwEwboy','yobwEwwEwboy','yobwwwwwwboy','.obbbbbbbbo.','..oooooooo..','...obbbbo...','...obyybo...','...oooooo...'];
+const mascot0=m=>{const mo={happy:['.obwmmmmwbo.','.obwwmmwwbo.'],sad:['.obwwmmwwbo.','.obwmwwmwbo.']}[m]||['.obwmwwmwbo.','.obwwmmwwbo.'];const R=[...MR.slice(0,8),...mo,...MR.slice(8)];let s='';R.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')s+=`<rect${c==='E'?' class="ey"':''} x="${x*8}" y="${y*8}" width="8" height="8" style="fill:${PC[c]}"/>`}));return `<svg class="mc" viewBox="0 0 96 ${R.length*8}" shape-rendering="crispEdges" role="img" aria-label="كُدّو"><g class="fl">${s}</g></svg>`};
+const SCENE=(()=>{const q=(x,y,w,h,c,s)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${s?` style="${s}"`:''}/>`;let st='',cl='',far='',tr='',pl='',hl='',gr='';
+for(let i=0;i<40;i++)st+=q((i*47)%200,(i*29)%70,1,1,'tw','animation-delay:'+(i%9)/3+'s');
+st+=q(160,14,5,1,'orb')+q(159,15,7,3,'orb')+q(160,18,5,1,'orb');
+[[10,12],[70,26],[120,8],[30,44]].forEach((p,i)=>{cl+=`<g class="cl" style="animation-duration:${70+i*18}s;animation-delay:-${i*21}s"><g transform="translate(${p[0]} ${p[1]})">${q(2,0,6,2,'c')+q(0,2,12,3,'c')+q(4,5,6,1,'c')}</g></g>`});
+for(let x=0;x<200;x++){const a=24+Math.round(7*Math.sin(x/15)+4*Math.sin(x/6)),b=34+Math.round(5*Math.sin(x/11+2)+3*Math.sin(x/5)),c=47+Math.round(3*Math.sin(x/9));far+=q(x,a,1,60-a,'m1')+q(x,b,1,60-b,'m2');hl+=q(x,c,1,60-c,'m3')}
+[[18,20],[32,28],[58,22],[78,32],[110,24],[136,30],[158,20],[182,26]].forEach(([x,h])=>{tr+=q(x,52-h,8,h,'mud')+q(x-1,52-h,10,2,'mud2')+q(x+1,50-h,2,2,'mud2')+q(x+5,50-h,2,2,'mud2');for(let y=57-h;y<50;y+=6)tr+=q(x+2,y,1,2,'wn','animation-delay:'+(x+y)%7/2+'s')+q(x+5,y,1,2,'wn','animation-delay:'+(x*y)%5/2+'s')});
+[48,100,150].forEach(x=>{pl+=q(x,40,1,12,'trk')+q(x-4,38,9,1,'lf')+q(x-3,37,7,1,'lf')+q(x-5,39,3,1,'lf')+q(x+3,39,3,1,'lf')});
+gr=q(0,53,200,7,'gr1')+q(0,57,200,3,'gr2');for(let i=0;i<22;i++)gr+=q((i*37)%200,54+i%3,1,1,i%2?'fp':'fy','animation-delay:'+(i%6)/2+'s');
+return `<svg class="sky" viewBox="0 0 200 120" preserveAspectRatio="xMidYMin slice" shape-rendering="crispEdges" aria-hidden="true">${st}${cl}</svg><svg class="land" viewBox="0 0 200 60" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${far}${tr}${pl}${hl}${gr}</svg>`})();
+function runJs(code,input){return new Promise(res=>{const f=document.createElement('iframe');f.sandbox='allow-scripts';f.style.display='none';let out='',done=false;const fin=e=>{if(done)return;done=true;removeEventListener('message',h);f.remove();res({out,err:e})};function h(ev){if(ev.source!==f.contentWindow)return;const d=ev.data||{};if(d.t==='l')out+=d.v+'\n';else if(d.t==='e')fin(d.v);else if(d.t==='d')fin()}addEventListener('message',h);f.srcdoc='<script>const INPUT='+JSON.stringify(input||'')+';const input=()=>INPUT;const P=(t,v)=>parent.postMessage({t,v},"*");console.log=(...a)=>P("l",a.join(" "));addEventListener("error",e=>{P("e",String(e.message));e.preventDefault()});<\/script><script>'+code.replace(/<\/script/gi,'<\\/script')+'<\/script><script>P("d")<\/script>';document.body.append(f);setTimeout(()=>fin('انتهت المهلة: ربما حلقة لا نهائية'),2500)})}
+const JS=[
+{id:'jsvars',n:'المتغيرات في JavaScript',en:'let / const',ic:'⚡',w:'py',js:1,inp:'3 4',
+ problem:'تريد أن تجعل صفحتك تحسب وتتذكّر. أين تخزّن القيم، وكيف تمنع نفسك من تغيير قيمة لا يجب أن تتغيّر؟',
+ start:'const name = "سارة";\nlet score = 10;\nscore = score + 5;\nconsole.log(name, score);\nconst parts = input().split(" ");\nconsole.log(Number(parts[0]) + Number(parts[1]));',
+ explain:`في JavaScript تعرّف المتغير بـ ${T('let','Let')} إذا كانت قيمته ستتغيّر، وبـ ${T('const','Const')} إذا كانت ثابتة. اختيار const افتراضياً يحميك من تغيير قيمة بالخطأ. وتنتهي الأوامر بفاصلة منقوطة. وconsole.log تعرض الناتج.`,
+ code:'const pi = 3.14;\nlet n = 1;\nn = 2;',
+ q:{q:'ماذا يحدث عند تنفيذ: const x = 1; ثم x = 2;؟',o:['خطأ: لا يمكن تغيير const','x تصبح 2','x تصبح 3','لا شيء'],a:0,why:'const تمنع إعادة الإسناد بعد التعريف.'},
+ deep:['خطأ شائع: "3" + "4" تعطي "34". حوّل النصوص بـ Number أولاً.','لا تستخدم var في الكود الحديث؛ let وconst أوضح وأكثر أماناً.','== تقارن بتساهل و=== تقارن بصرامة؛ التزم بـ ===.','جرّب: اطبع typeof لقيمة نصية ثم رقمية ولاحظ الفرق.'],
+ ch:{t:'جمع رقمين',task:'اقرأ سطراً فيه رقمان بينهما فراغ بدالة input() واطبع مجموعهما بـ console.log.',start:'const parts = input().split(" ");\n// أكمل',tests:[['3 4','7'],['10 5','15']],hint:'حوّل كل جزء بـ Number() قبل الجمع، وإلا ألصقت JavaScript النصين.'}},
+{id:'jsif',n:'الشروط في JavaScript',en:'if / else',ic:'⚡',w:'py',js:1,
+ problem:'صفحتك تحتاج أن تتصرّف بشكل مختلف حسب المستخدم: رسالة للبالغ وأخرى للصغير. كيف تقرّر؟',
+ start:'const age = 20;\nif (age >= 18) {\n  console.log("adult");\n} else {\n  console.log("minor");\n}',
+ explain:`${T('الشرط','Condition')} يكتب بين قوسين ويليه مقطع بأقواس معقوصة { }. والمقارنة بـ === تفحص القيمة والنوع معاً. ويمكنك ربط شروط بـ && (و) و|| (أو) و! (ليس).`,
+ code:'if (a === b) {\n  ...\n} else if (a > b) {\n  ...\n}',
+ q:{q:'ما ناتج: 5 === "5" في JavaScript؟',o:['false','true','خطأ','undefined'],a:0,why:'=== تقارن القيمة والنوع معاً، والرقم يختلف عن النص.'},
+ deep:['الأقواس المعقوصة اختيارية لسطر واحد لكن لا تحذفها؛ يمنع هذا أخطاءً خفية.','&& و|| تتوقفان مبكراً: إن حسم الطرف الأول النتيجة لا يُقيّم الثاني.','القيم «الكاذبة» falsy: 0 و"" وnull وundefined وNaN تُعامل كخطأ في الشرط.','جرّب: ميّز بين سالب وصفر وموجب بثلاث حالات.'],
+ ch:{t:'زوجي أم فردي',task:'اقرأ رقماً بدالة input() واطبع even أو odd.',start:'const n = Number(input());\n// أكمل',tests:[['4','even'],['7','odd'],['0','even']],hint:'استخدم n % 2 === 0 كشرط.'}},
+{id:'jsloop',n:'الحلقات والمصفوفات',en:'Loops & Arrays',ic:'⚡',w:'py',js:1,
+ problem:'عندك قائمة تسوّق وتريد عرض كل عنصر فيها في صفحتك مهما كان عددها. كيف؟',
+ start:'const items = ["خبز", "حليب", "تمر"];\nfor (const x of items) {\n  console.log(x);\n}\nconsole.log(items.length);',
+ explain:`${T('المصفوفة','Array')} تحمل عدة قيم، وتضيف إليها بـ push، وتعدّها بـ length، والفهرس يبدأ من 0. وحلقة for...of تمر على كل عنصر بلا حاجة لعدّ يدوي.`,
+ code:'for (const x of items) {\n  console.log(x);\n}',
+ q:{q:'ما قيمة items.length لمصفوفة فيها 3 عناصر؟',o:['3','2','4','undefined'],a:0,why:'length تعطي عدد العناصر، أما آخر فهرس فهو length - 1.'},
+ deep:['map تنشئ مصفوفة جديدة بتحويل كل عنصر؛ هنا حوّلت النصوص إلى أرقام.','reduce تجمع المصفوفة في قيمة واحدة: nums.reduce((a, b) => a + b, 0).','التعديل أثناء المرور على المصفوفة نفسها مصدر أخطاء؛ أنشئ مصفوفة جديدة بدلاً من ذلك.','جرّب: اطبع أكبر رقم بـ Math.max(...nums).'],
+ ch:{t:'مجموع الأرقام',task:'اقرأ أرقاماً يفصل بينها فراغ واطبع مجموعها.',start:'const nums = input().split(" ").map(Number);\n// أكمل',tests:[['1 2 3','6'],['10 20','30']],hint:'ابدأ بـ let total = 0 ثم أضف كل رقم داخل حلقة for...of.'}}
+];
+const PATHS=[
+{id:'fund',n:'أساسيات البرمجة',d:'بلا لغة محددة: كيف يفكّر المبرمج. ابدأ من هنا إن كنت جديداً.',ic:'◈',l:FUND},
+{id:'py',n:'بايثون · مبتدئ',d:'اكتب كوداً حقيقياً وشغّله في المتصفح، مع تحدٍّ لكل درس.',ic:'✦',l:PY},
+{id:'pyadv',n:'بايثون · متقدم',d:'القواميس ومعالجة الأخطاء والفئات لمن أتمّ المبتدئ.',ic:'✶',l:PYA},
+{id:'web',n:'تطوير الويب',d:'HTML ثم CSS بمعاينة حية تتغيّر أثناء كتابتك.',ic:'❖',l:WEB},
+{id:'js',n:'JavaScript · مبتدئ',d:'اجعل صفحاتك حيّة: متغيرات وشروط وحلقات تعمل مباشرة في المتصفح.',ic:'⚡',l:JS},
+{id:'lab',n:'ورش المشاريع',d:'مشاريع صغيرة كاملة تجمع ما تعلّمته: لعبة تخمين، حاسبة فاتورة، محلّل نصوص، معرض أعمال.',ic:'⚒',l:LAB},
+{id:'git',n:'Git وGitHub',d:'أداة لا غنى عنها: احفظ تاريخ مشروعك، وتعاون مع غيرك، وانشر أعمالك. مسار جانبي تتدرّب فيه على طرفية حقيقية محاكاة.',ic:'⑂',l:GIT}];
+let L=FUND;
+const fx=s=>String(s).replace(/(&lt;\/?[a-z0-9]+\/?&gt;)/gi,'<bdi dir="ltr">$1</bdi>');
+const ob=o=>/[\u0600-\u06FF]/.test(o)?fx(o):'<bdi dir="ltr">'+o+'</bdi>';
+const cssr=d=>{const sh=new CSSStyleSheet();sh.replaceSync([...d.querySelectorAll('style')].map(s=>s.textContent).join(''));return [...sh.cssRules]};
+const DEEP={
+pyprint:['خطأ شائع: نسيان علامة التنصيص الختامية، أو خلط الاقتباس المفرد بالمزدوج. ما تفتحه أغلقه بنفسه.','بايثون حساسة لحالة الأحرف: Print ليست print. وهذا أول خطأ يقابل المبتدئين.','print تضيف سطراً جديداً بعدها تلقائياً. جرّب print("أ", end="") لترى الفرق.','جرّب: اطبع اسمك ثلاث مرات بثلاثة أوامر، ثم اسأل نفسك: أليس هناك حل أقصر؟ الحلقات ستجيبك.'],
+pyvars:['قاعدة التسمية: حروف وأرقام وشرطة سفلية، لا تبدأ برقم ولا تحوي فراغات. total_price صحيح، و 2price خطأ.','أسماء المتغيرات تحكي قصة: price أفضل من x، لأنك ستقرأ كودك بعد أسبوع.','الأرقام والنصوص تُنسخ عند الإسناد، لكن القوائم تُشارَك كما سترى لاحقاً. تذكّر هذا.','جرّب: غيّر price ثم أعد التشغيل، ولاحظ أنك غيّرت مكاناً واحداً فقط.'],
+pyinput:['لا تثق بما يكتبه المستخدم: قد يكتب حروفاً بدل رقم، فينهار int() بخطأ ValueError. ستتعلّم معالجته لاحقاً.','جرّب: اكتب نصاً بدل الرقم في خانة المدخلات واقرأ رسالة الخطأ، فهي أول ما سيقابلك في مشاريعك.','الآن برنامجك يتفاعل مع إنسان، وهذا أساس كل تطبيق.'],
+pyif:['خطأ شائع: كتابة = بدل == في المقارنة. الأولى تضع قيمة، والثانية تسأل: هل تساوي؟','المسافة البادئة معنى لا زينة: سطر بلا مسافة صحيحة يخرج من الشرط.','يمكن ربط شروط بـ and وor وnot، وتسلسلها بـ elif.','جرّب: أضف elif لتفرّق بين الطفل والمراهق والبالغ.'],
+pyloop:['خطأ off-by-one الشهير: range(1, 6) تتوقف عند 5 لا 6. اسأل دائماً: أين تبدأ وأين تنتهي؟','احذر الحلقة اللانهائية في while: تأكد أن الشرط سيتغيّر.','المتغير i ليس سحرياً: سمّه اسماً يشرح معناه مثل student.','جرّب: غيّر الجدول إلى جدول ضرب 7 من 1 إلى 10، ثم اجعله يسأل المستخدم عن الرقم.'],
+pylist:['الوصول لفهرس غير موجود يعطي IndexError. آخر فهرس هو len(items) - 1.','القوائم تتغيّر في مكانها: append تعدّل القائمة نفسها.','تعلّم sorted وsum وmin وmax، فهي توفّر عليك حلقات كثيرة.','جرّب: اطبع آخر عنصر بـ items[-1] ثم تأمل: لماذا نجح الفهرس السالب؟'],
+pyfunc:['المتغيرات داخل الدالة محلية لا تراها خارجها، وهذا يحمي كودك من التداخل.','دالة بلا return تعيد None بصمت، وهذا مصدر أخطاء كثيرة.','اجعل الدالة تفعل شيئاً واحداً بوضوح. إن احتجت كلمة and في وصفها فاقسمها.','جرّب: اكتب دالة تحوّل الدرجة المئوية إلى فهرنهايت واستدعها مرتين.'],
+webhtml:['خطأ شائع: نسيان وسم الإغلاق فتتأثر بقية الصفحة. اكتب النهاية فور كتابة البداية.','المتصفح متسامح يصلح أخطاءك بصمت، فلا تعتمد عليه. افتح أدوات المطوّر (F12) لترى ما فهمه فعلاً.','لا تستعمل h1 لتكبير الخط: العناوين لها معنى، ومحركات البحث وقارئات الشاشة تعتمد عليها.','جرّب: ضع h1 داخل p وانظر ماذا يفعل المتصفح.'],
+webdoc:['doctype يخبر المتصفح أن الصفحة HTML5، فلا يدخل وضع التوافق القديم الذي يعرض بشكل غريب.','lang تساعد قارئات الشاشة على نطق النص بلغته الصحيحة، وتساعد محركات البحث.','بدون meta charset قد تظهر العربية رموزاً غريبة، لأن المتصفح لا يعرف ترميز الحروف.','meta viewport ضرورية ليعرض الجوال الصفحة بحجمها الحقيقي لا مصغّرة.'],
+weblist:['استخدم ol بدل ul إذا كان الترتيب مهماً (خطوات وصفة مثلاً).','الرابط المطلق يبدأ بـ https ويذهب لموقع آخر، والنسبي مثل about.html يذهب لصفحة في موقعك.','اكتب نصاً مفهوماً داخل الرابط: «اضغط هنا» لا تفيد قارئ الشاشة ولا محرك البحث.','جرّب: أضف قائمة داخل عنصر من قائمة (قائمة متداخلة).'],
+webcss:['التتالي (Cascade): إذا تعارضت قاعدتان فالأخصّ والأحدث تفوز.','الوحدات: px ثابتة، أما rem و% فتتكيّف مع الشاشة ومع حجم خط المستخدم.','لا تعتمد على اللون وحده: التباين بين النص والخلفية يجعل الصفحة مقروءة للجميع.','جرّب: اكتب قاعدتين متعارضتين على p وانظر أيهما تفوز.'],
+webbox:['الخلط الأكثر شيوعاً: padding داخل الإطار، وmargin خارجه. الخلفية تمتد للحشو لا للهامش.','افتح أدوات المطوّر (F12) وانقر على عنصر: سترى الصندوق بطبقاته ملوّنة. أقوى أداة تعلّم لك.','ستقابل لاحقاً box-sizing: border-box، وهي تجعل العرض يشمل الحشو والحد فتسهل الحسابات.','جرّب: اجعل margin: 0 auto مع عرض محدد ولاحظ كيف يتوسط العنصر.'],
+webflex:['التخطيط المرن يعمل في اتجاهين: flex-direction يحدد هل المحور أفقي أم عمودي.','justify-content توزّع على المحور الرئيسي، وalign-items على المحور المتعامد.','في الصفحات العربية (rtl) ينقلب اتجاه الصف تلقائياً، فالعنصر الأول يبدأ من اليمين.','جرّب: أضف justify-content: space-between وغيّر عرض نافذة المتصفح لترى الاستجابة.'],
+webproj:['انشر مشروعك: مواقع مجانية مثل GitHub Pages أو Cloudflare Pages تستضيف صفحات HTML بلا مال. شارك الرابط مع صديق.','العمل الحقيقي يبدأ بعد أن تعمل الصفحة: أضف وضعاً داكناً بـ prefers-color-scheme، وصورة، وقسماً لأعمالك.','الخطوة التالية الطبيعية: تعلّم JavaScript لتجعل صفحتك تتفاعل مع الزائر، ثم Git لتحفظ تاريخ مشاريعك.','لا تقف عند مشروع واحد: كل مشروع جديد يعلّمك أشياء لا تعلّمها الدروس، فخذ فكرة تهمك وابنها.']
+};
+Object.keys(DEEP).forEach(id=>{const l=[...FUND,...PY,...WEB].find(x=>x.id===id);if(l)l.deep=DEEP[id]});
+function runPy(code,input){return new Promise(res=>{if(typeof Sk==='undefined')return res({out:'',err:'مشغّل بايثون لم يُحمّل. تحقق من الاتصال وأعد فتح الصفحة.'});let out='';Sk.configure({output:t=>{out+=t},read:f=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[f]===undefined)throw'File not found: '+f;return Sk.builtinFiles.files[f]},inputfun:()=>input||'',inputfunTakesPrompt:true});Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code,true)).then(()=>res({out}),e=>res({out,err:String(e)}))})}
+const WRAP='<!doctype html><meta charset="utf-8"><body dir="rtl" style="font-family:sans-serif;padding:8px">';
+function webchal(l){const c=l.ch;$('#cr').onclick=()=>{const v=$('#ce').value;let ok=false;try{ok=!!c.chk(new DOMParser().parseFromString(v,'text/html'),v)}catch(e){}$('#co').innerHTML='<iframe class="pv" sandbox title="معاينة"></iframe>';$('#co iframe').srcdoc=WRAP+v;$('#cf').textContent=ok?'نجحت: صفحتك تحقق المطلوب.':'تلميح: '+c.hint;if(ok){award(l.id,'c',30);say('happy','تحدٍّ مكتمل! صفحتك حقيقية.');const i=L.indexOf(l),nx=L[i+1];if(nx&&isOpen(i+1))$('#nx').innerHTML='<a class="btn" href="#l-'+nx.id+'">الدرس التالي: '+nx.n+'</a>'}}}
+function jump(i){const qs=L.slice(Math.max(0,i-5),i).filter(l=>!(S.d[l.id]&&S.d[l.id].q));if(!qs.length){app.innerHTML='<p><a href="#">← الرحلة</a></p><h1 class="cart">اختبار القفز</h1><p>أكمل تحديات الدروس السابقة لفتح هذه المرحلة.</p>';return}let k=0;const show=()=>{const l=qs[k];app.innerHTML=`<p><a href="#">← الرحلة</a></p><h1 class="cart">اختبار القفز</h1><p class="fb">${qs.length} أسئلة من الدروس التي ستتجاوزها. أجب عنها كلها صحيحاً لتفتح «${L[i].n}».</p><div class="step"><p><b>${k+1} / ${qs.length}: ${fx(l.q.q)}</b></p>${l.q.o.map((o,j)=>`<button class="opt" data-j="${j}">${ob(o)}</button>`).join('')}<p class="fb" id="jf"></p></div>`;document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.dataset.j===l.q.a){k++;if(k===qs.length){qs.forEach(x=>{S.d[x.id]=S.d[x.id]||{};S.d[x.id].q=1;S.pts+=20});S.u=S.u||{};S.u[PATHS.find(p=>p.l===L).id]=i;save();showPts();toast('تم فتح المرحلة');location.hash='l-'+L[i].id}else show()}else{app.innerHTML=`<p><a href="#">← الرحلة</a></p><h1 class="cart">لم تنجح هذه المرة</h1><p>${l.q.why}</p><p>هذا دليل أن الدروس السابقة ستفيدك. ابدأ بها أو أعد المحاولة.</p><button class="btn" id="rt">أعد المحاولة</button>`;$('#rt').onclick=()=>{k=0;show()}}})};show()}
+function termchal(l){const c=l.ch;$('#cr').onclick=()=>{const ls=$('#ce').value.split('\n').map(s=>s.trim()).filter(Boolean);let k=0;const out=ls.map(s=>{const e=c.seq[k];if(e&&(e[0]==='~'?s.startsWith(e.slice(1)):s===e)){k++;return '✓ '+s}return '✗ '+s+'   (غير متوقع في هذه الخطوة)'});const ok=k===c.seq.length&&out.every(x=>x[0]==='✓');$('#co').textContent=out.join('\n')||'اكتب الأوامر أولاً';$('#cf').textContent=ok?'تسلسل صحيح، هكذا يعمل المحترفون.':'تلميح: '+c.hint;if(ok){award(l.id,'c',30);say('happy','أتقنت التسلسل!');const i=L.indexOf(l),nx=L[i+1];if(nx&&isOpen(i+1))$('#nx').innerHTML='<a class="btn" href="#l-'+nx.id+'">الدرس التالي: '+nx.n+'</a>'}}}
+function chal(l){const c=l.ch;if(c.seq)return termchal(l);if(c.chk)return webchal(l);$('#cr').onclick=async()=>{const code=$('#ce').value;let ok=0,msg='';for(const t of c.tests){const r=await(l.js?runJs:runPy)(code,t[0]);if(r.err){msg='⚠ '+r.err+'\nاقرأ آخر سطر: فيه نوع الخطأ ورقم السطر.';break}if(r.out.trim()===t[1])ok++;else{msg='المتوقع: '+t[1]+'\nالذي ظهر: '+(r.out.trim()||'(لا شيء)')+(t[0]?'\nالمدخل: '+t[0]:'');break}}const all=ok===c.tests.length;$('#co').textContent=msg||'نجحت كل الاختبارات ('+ok+'/'+c.tests.length+')';$('#cf').textContent=all?'':'تلميح: '+c.hint;if(all){award(l.id,'c',30);say('happy','تحدٍّ مكتمل! كتبت برنامجاً يعمل.');const i=L.indexOf(l),nx=L[i+1];if(nx&&isOpen(i+1))$('#nx').innerHTML='<a class="btn" href="#l-'+nx.id+'">الدرس التالي: '+nx.n+'</a>'}}}
+function chooser(){app.innerHTML=`<section class="hero"><div class="pat"></div><div class="coach big">${mascot('ok')}<div class="bub">أهلاً بك! ما الذي تريد أن تتعلّمه؟</div></div><span class="pix bl">SELECT PATH</span></section><h2>اختر مسارك</h2><div class="lessons paths">${PATHS.map(p=>p.l?`<a class="ls" href="#path-${p.id}"><span class="ic"><span>${p.ic}</span></span><span><em class="lv">${p.l.length} LV</em><b>${p.n}</b><small>${p.d}</small></span></a>`:`<div class="ls lock"><span class="ic"><span>🔒</span></span><span><em class="lv">SOON</em><b>${p.n}</b><small>${p.d}</small></span></div>`).join('')}</div><p style="color:var(--mut);margin-top:18px">لست متأكداً؟ ابدأ بأساسيات البرمجة، فهي تنفعك مهما كانت اللغة بعدها.</p>`}
+const G=[['Variable','متغير','صندوق باسم يحمل قيمة قابلة للتغيير.'],['Value','قيمة','المعلومة المخزَّنة داخل المتغير.'],['Data Type','نوع البيانات','تصنيف القيمة: نص أو عدد أو منطقي...'],['String','سلسلة نصية','نص بين علامتي تنصيص.'],['Integer','عدد صحيح','عدد بلا فاصلة عشرية.'],['Boolean','قيمة منطقية','صحيح True أو خطأ False.'],['Condition','شرط','سؤال جوابه نعم أو لا يحدد الطريق.'],['Loop','حلقة','تكرار أوامر عدة مرات.'],['Iteration','تكرارة','دورة واحدة من الحلقة.'],['Function','دالة','أوامر لها اسم تُستدعى عند الحاجة.'],['Parameter','معامل','مدخل تستقبله الدالة.'],['Return','إرجاع','ناتج تعيده الدالة لمن استدعاها.'],['Array / List','مصفوفة / قائمة','مجموعة قيم مرتّبة في متغير واحد.'],['Algorithm','خوارزمية','خطوات مرتبة لحل مشكلة.'],['Bug','خطأ برمجي','عيب يجعل البرنامج يعمل بشكل خاطئ.'],['Debugging','تنقيح الأخطاء','البحث عن الأخطاء وإصلاحها.'],['Syntax','صياغة اللغة','قواعد كتابة الكود الصحيحة.'],['Comment','تعليق','ملاحظة للبشر يتجاهلها الحاسوب.'],['Compiler','مترجِم','يحوّل الكود كله إلى لغة الآلة قبل التشغيل.'],['Interpreter','مفسِّر','ينفّذ الكود سطراً سطراً.'],['Operator','معامِل عملية','رمز مثل + أو >= يجري عملية.'],['Float','عدد عشري','عدد بفاصلة عشرية مثل 3.5.'],['Index','فهرس','رقم موضع العنصر في القائمة، ويبدأ من 0.'],['Call','استدعاء','تشغيل دالة بكتابة اسمها.'],['Syntax Error','خطأ صياغة','كتابة مخالفة لقواعد اللغة، يوقف البرنامج.'],['Logic Error','خطأ منطقي','البرنامج يعمل لكن بنتيجة غير صحيحة.'],['Decomposition','تقسيم المشكلة','تفكيك مشكلة كبيرة إلى أجزاء صغيرة.']];
+
+const W={
+term:{h:id=>{const l=L.find(x=>x.id===id);return `<div class="w"><p class="fb">اكتب الأوامر كما في الطرفية الحقيقية. جرّب: ${Object.keys(l.cmds).map(c=>'<code>'+esc(c)+'</code>').join(' ، ')}</p><pre class="po" id="tl">$ </pre><div class="row"><label>الأمر<input id="tc" dir="ltr" autocomplete="off" spellcheck="false" placeholder="git ..."></label><button class="btn" id="tb">نفّذ</button></div></div>`},
+ i(id){const l=L.find(x=>x.id===id);const go=()=>{const v=$('#tc').value.trim();if(!v)return;$('#tc').value='';const o=l.cmds[v]!==undefined?l.cmds[v]:(v.startsWith('git commit -m')?l.cmds['git commit -m']:undefined);$('#tl').textContent+=v+'\n'+(o!==undefined?o:'(أمر غير مدعوم في هذا التمرين، جرّب أحد الأوامر المقترحة)')+'\n$ ';if(o!==undefined)award(id,'t',10)};$('#tc').onkeydown=e=>{if(e.key==='Enter')go()};$('#tb').onclick=go}},
+web:{h:id=>{const l=L.find(x=>x.id===id);return `<div class="w"><p class="fb">اكتب في المحرر وشاهد الصفحة تتغيّر فوراً. غيّر شيئاً ولاحظ أثره.</p><textarea id="ed" class="ed" dir="ltr" spellcheck="false" aria-label="محرر HTML">${esc(l.start)}</textarea><div class="row" style="margin:8px 0"><button class="btn alt" id="rs">الكود الأصلي</button></div><iframe id="pv" class="pv" sandbox title="معاينة"></iframe></div>`},
+ i(id){const l=L.find(x=>x.id===id);let tm;const up=()=>{$('#pv').srcdoc=WRAP+$('#ed').value};$('#ed').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{up();award(id,'t',10)},300)};$('#rs').onclick=()=>{$('#ed').value=l.start;up()};up()}},
+py:{h:id=>{const l=L.find(x=>x.id===id);return `<div class="w"><p class="fb">توقّع النتيجة في ذهنك أولاً، ثم شغّل وقارن، ثم عدّل الكود وشاهد ماذا يتغيّر.</p><textarea id="ed" class="ed" dir="ltr" spellcheck="false" aria-label="محرر الكود">${esc(l.start)}</textarea>${l.inp?`<label>ما يكتبه المستخدم عند input()<input id="pin" value="${esc(l.inp)}"></label>`:''}<div class="row" style="margin-top:8px"><button class="btn" id="run">▶ شغّل</button><button class="btn alt" id="rs">الكود الأصلي</button></div><pre class="po" id="po">المخرجات تظهر هنا</pre></div>`},
+ i(id){const l=L.find(x=>x.id===id);$('#rs').onclick=()=>{$('#ed').value=l.start};$('#run').onclick=async()=>{const r=await(l.js?runJs:runPy)($('#ed').value,$('#pin')?$('#pin').value:'');$('#po').textContent=((r.out||'')+(r.err?'\n⚠ '+r.err:''))||'(لا مخرجات)';if(r.err)say('sad','هذا خطأ، وهو معلّم جيد. اقرأ آخر سطر في رسالته.');else award(id,'t',10)}}},
+types:{h:()=>`<div class="w"><label>القيمة<select id="v"><option>12</option><option>3.5</option><option>"سلام"</option><option>"12"</option></select></label><pre id="o"></pre></div>`,
+ i(id){const D={'12':['Integer','عدد صحيح','24'],'3.5':['Float','عدد عشري','7.0'],'"سلام"':['String','نص','"سلامسلام"'],'"12"':['String','نص يشبه الرقم','"1212"']};const f=()=>{const v=$('#v').value,d=D[v];$('#o').textContent=`value: ${v}\ntype:  ${d[0]} (${d[1]})\nvalue + value  =>  ${d[2]}`;award(id,'t',10)};$('#v').onchange=f;f()}},
+lists:{h:()=>`<div class="w"><div class="row"><label>عنصر جديد<input id="it" value="تمر"></label><button class="btn" id="ad">أضف</button><button class="btn alt" id="rm">احذف الأخير</button></div><div class="stars" id="ls"></div><p id="ct" class="fb"></p></div>`,
+ i(id){const a=['خبز','حليب'];const r=()=>{$('#ls').innerHTML=a.map((x,k)=>`<span class="bx"><small>[${k}]</small><strong style="font-size:18px">${esc(x)}</strong></span>`).join('');$('#ct').textContent=`الطول length = ${a.length} ، وآخر فهرس = ${Math.max(0,a.length-1)}`};$('#ad').onclick=()=>{if(a.length<8)a.push($('#it').value.trim()||'؟');r();award(id,'t',10)};$('#rm').onclick=()=>{a.pop();r();award(id,'t',10)};r()}},
+bugs:{h:()=>`<div class="w"><p>المطلوب مجموع 3 و5 و2 (أي 10)، لكن البرنامج يطبع 2. اضغط السطر الذي فيه الخطأ.</p><pre id="cd"></pre><p class="fb" id="fb2"></p></div>`,
+ i(id){const c=['total = 0','for price in [3, 5, 2]:','    total = price','say total'];$('#cd').innerHTML=c.map((x,k)=>`<button class="ln" data-k="${k}">${esc(x)||' '}</button>`).join('');document.querySelectorAll('.ln').forEach(b=>b.onclick=()=>{if(+b.dataset.k===2){b.classList.add('ok');$('#fb2').textContent='وجدته. السطر يستبدل المجموع بكل سعر، والصحيح: total = total + price.';award(id,'t',10)}else $('#fb2').textContent='هذا السطر سليم. تتبّع قيمة total بعد كل دورة وانظر أين تضيع.'})}},
+algo:{h:()=>`<div class="w"><p>رتّب خطوات برنامج يحسب متوسط درجتين، بالضغط عليها واحدة بعد الأخرى.</p><div id="sp"></div><ol id="dn" class="fb"></ol><p id="fb3" class="fb"></p></div>`,
+ i(id){const st=['اقرأ الدرجتين','اجمع الدرجتين','اقسم المجموع على 2','اطبع الناتج'],sh=[2,0,3,1];let k=0;const r=()=>{$('#sp').innerHTML=sh.filter(j=>j>=k).map(j=>`<button class="btn alt" style="margin:4px" data-j="${j}">${st[j]}</button>`).join('');$('#dn').innerHTML=st.slice(0,k).map(x=>`<li>${x}</li>`).join('');document.querySelectorAll('#sp .btn').forEach(b=>b.onclick=()=>{if(+b.dataset.j===k){k++;$('#fb3').textContent=k===4?'خوارزمية مكتملة.':'';r();if(k===4)award(id,'t',10)}else $('#fb3').textContent='ليست الآن. ما الذي تحتاجه هذه الخطوة قبل أن تُنفَّذ؟'})};r()}},
+vars:{h:()=>`<div class="w"><div class="row"><label>اسم الصندوق<input id="a" value="price"></label><label>القيمة<input id="b" value="3"></label><button class="btn" id="go">خزّن</button></div><div id="out"></div></div>`,
+ i(id){let old=null;$('#go').onclick=()=>{const n=$('#a').value.trim()||'x',v=$('#b').value;$('#out').innerHTML=`<div class="bx"><small>${esc(n)}</small><strong>${esc(v)}</strong></div>`+(old!==null?`<p>كانت القيمة ${esc(old)} وصارت ${esc(v)}. الاسم ثابت، والمحتوى هو الذي تغيّر.</p>`:'<p>جرّب تخزين قيمة ثانية في الصندوق نفسه.</p>');old=v;award(id,'t',10)}}},
+cond:{h:()=>`<div class="w"><label>الحرارة: <b id="tv">25</b>°<input type="range" id="r" min="0" max="45" value="25"></label><pre id="c"></pre><p id="res" class="fb"></p></div>`,
+ i(id){const f=()=>{const v=+$('#r').value,hot=v>=30;$('#tv').textContent=v;$('#c').innerHTML=`<span class="${hot?'hl':''}">if temp >= 30:   → عصير بارد</span><span class="${hot?'':'hl'}">else:             → شاي</span>`;$('#res').textContent=hot?'الشرط صحيح: ينفَّذ الفرع الأول.':'الشرط خطأ: ينفَّذ فرع else.'};$('#r').oninput=()=>{f();award(id,'t',10)};f()}},
+loops:{h:()=>`<div class="w"><div class="row"><label>عدد المرات<input id="n" type="number" min="1" max="10" value="5"></label><button class="btn" id="go">شغّل الحلقة</button></div><div class="stars" id="st"></div><p id="ct" class="fb"></p></div>`,
+ i(id){let tm;$('#go').onclick=()=>{clearInterval(tm);const n=Math.min(10,Math.max(1,+$('#n').value||1));let k=0;$('#st').textContent='';tm=setInterval(()=>{k++;$('#st').append('✦');$('#ct').textContent=`التكرارة ${k} من ${n}`;if(k>=n){clearInterval(tm);$('#ct').textContent+=' — انتهت الحلقة.';award(id,'t',10)}},350)}}},
+funcs:{h:()=>`<div class="w"><div class="row"><label>الدالة<select id="f"><option value="0">ضاعِف double</option><option value="1">ربّع square</option><option value="2">زِد واحداً plus1</option></select></label><label>المدخل x<input id="x" type="number" value="4"></label><button class="btn" id="go">استدعِ</button></div><pre id="o"></pre></div>`,
+ i(id){const D=[['double','x * 2',x=>x*2],['square','x * x',x=>x*x],['plus1','x + 1',x=>x+1]];$('#go').onclick=()=>{const d=D[+$('#f').value],x=+$('#x').value||0;$('#o').textContent=`${d[0]}(${x})   // return ${d[1]}\n=> ${d[2](x)}`;award(id,'t',10)}}}
+};
+
+function lesson(i){
+ const l=L[i],nx=L[i+1];
+ app.innerHTML=`<p><a href="#">← الرحلة</a></p><h1 class="cart">${l.n} <small class="kufi" style="color:var(--mut);font-size:.6em;direction:ltr;display:inline-block">${l.en}</small></h1>
+ <div class="coach">${mascot('ok')}<div class="bub">هيا نبدأ. اقرأ المشكلة ثم جرّب بنفسك.</div></div>
+ <section class="step"><h3>المشكلة</h3><p>${l.problem}</p></section>
+ <section class="step"><h3>جرّب بنفسك</h3>${W[l.w].h(l.id)}</section>
+ <section class="step"><h3>افهم</h3><p>${l.explain}</p><pre>${esc(l.code)}</pre></section>${l.deep?`<section class="step"><h3>تعمّق</h3><ul class="dp">${l.deep.map(x=>`<li>${fx(x)}</li>`).join('')}</ul></section>`:''}
+ <section class="step"><h3>اختبر فهمك</h3><p><b>${fx(l.q.q)}</b></p><div id="qs">${l.q.o.map((o,k)=>`<button class="opt" data-k="${k}">${ob(o)}</button>`).join('')}</div><p class="fb" id="fb"></p><div id="nx"></div></section>${l.ch?`<section class="step"><h3>تحدٍّ: ${l.ch.t}</h3><p>${l.ch.task}</p><div class="w"><textarea id="ce" class="ed" dir="ltr" spellcheck="false" aria-label="محرر التحدي">${esc(l.ch.start)}</textarea><div class="row" style="margin-top:8px"><button class="btn" id="cr">▶ شغّل وتحقّق</button></div><pre class="po" id="co"></pre><p class="fb" id="cf"></p></div></section>`:''}`;
+ W[l.w].i(l.id);if(l.ch)chal(l);
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,fb=$('#fb');
+  if(k===l.q.a){b.classList.add('ok');fb.textContent='أحسنت. '+l.q.why;say('happy','ممتاز! إجابة صحيحة.');award(l.id,'q',20);
+   $('#nx').innerHTML=nx?(isOpen(i+1)?`<a class="btn" href="#l-${nx.id}">الدرس التالي: ${nx.n}</a>`:`<p>الدرس التالي يحتاج ${need(i+1)} نقطة، ولديك ${pp()}. أكمل تفاعل الدرس والتحدي (إن وجد) لتكمل نقاطك.</p><a class="btn alt" href="#l-${l.id}" onclick="setTimeout(route,0)">أعد التفاعل</a>`):`<a class="btn" href="#">أكملت القسم، عد إلى الرحلة</a>`}
+  else{b.classList.add('no');fb.textContent='ليست هذه. فكّر في ترتيب التنفيذ وحاول مرة أخرى.';say('sad','لا بأس، حاول من جديد.')}})
+}
+const GX={
+'Variable':['تخيّل صندوقاً عليه ملصق باسمه. تضع فيه قيمة، وكلما احتجتها نادَيت الصندوق باسمه. يمكنك استبدال ما بداخله لاحقاً ويبقى الاسم نفسه. اختيار أسماء واضحة يجعل كودك مفهوماً.','price = 3\nprice = 4'],
+'Value':['القيمة هي المعلومة نفسها: رقم أو نص أو صحيح/خطأ. المتغير هو الصندوق، والقيمة هي ما بداخله. وكل قيمة لها نوع يحدد ما يمكنك فعله بها.','12     "سلام"     True'],
+'Data Type':['النوع يخبر الحاسوب كيف يتعامل مع القيمة. الجمع بين رقمين يحسب المجموع، وبين نصين يلصقهما. لذلك الخلط بين الأنواع سبب شائع للأخطاء.','3 + 4        # 7\n"3" + "4"    # "34"'],
+'String':['النص سلسلة من الحروف والأرقام والرموز بين علامتي تنصيص. حتى لو كتبت فيه رقماً فهو نص لا تحسب به إلا بعد تحويله.','name = "سارة"'],
+'Integer':['العدد الصحيح رقم بلا كسور: موجب أو سالب أو صفر. يُستخدم للعدّ: عدد الطلاب، رقم الصفحة، عمرك بالسنوات.','age = 12'],
+'Boolean':['النوع المنطقي له قيمتان فقط: صحيح أو خطأ. هو جواب الأسئلة التي تُطرح في الشروط، مثل: هل العمر أكبر من 18؟','age >= 18    # True أو False'],
+'Condition':['الشرط سؤال جوابه نعم أو لا، ويقرر أي طريق ينفّذه البرنامج. بدونه يمشي كل برنامج في طريق واحد دائماً.','if temp >= 30:\n    print("حار")'],
+'Loop':['الحلقة تكرّر أوامر دون أن تكتبها كل مرة. تحتاج دائماً نقطة توقف، وإلا بقيت تدور بلا نهاية.','for i in range(3):\n    print("سلام")'],
+'Iteration':['التكرارة دورة واحدة من الحلقة. حلقة تتكرر خمس مرات فيها خمس تكرارات، وفي كل واحدة قد تتغيّر قيمة متغير الحلقة.','for i in range(1, 4):   # i = 1 ثم 2 ثم 3'],
+'Function':['الدالة وصفة لها اسم: تكتبها مرة وتستدعيها متى شئت. تأخذ مدخلات وتعطي ناتجاً. تقلّل التكرار وتجعل إصلاح الخطأ في مكان واحد.','def square(n):\n    return n * n'],
+'Parameter':['المعامل متغير يظهر في تعريف الدالة ويستقبل القيمة عند الاستدعاء. هو مكان انتظار للقيمة الحقيقية التي ستصل لاحقاً.','def greet(name):   # name معامل\n    print(name)'],
+'Return':['الإرجاع يعيد قيمة من الدالة إلى من استدعاها، فتستطيع استخدامها في حساب آخر. بخلاف print التي تعرض على الشاشة فقط.','def double(x):\n    return x * 2\ny = double(4)   # y = 8'],
+'Array / List':['القائمة مجموعة قيم مرتبة في متغير واحد، لكل عنصر رقم موضعه يبدأ من 0. تجتمع مع الحلقات لتعالج كل العناصر بسهولة.','items = ["خبز", "حليب"]\nitems[0]   # "خبز"'],
+'Algorithm':['الخوارزمية خطوات مرتبة تحل مشكلة، مثل وصفة طبخ. تفكّر فيها بالعربية قبل أن تكتبها بأي لغة برمجة.','1. اقرأ الدرجتين\n2. اجمعهما\n3. اقسم على 2'],
+'Bug':['الخطأ البرمجي عيب يجعل البرنامج يتوقف أو يعطي نتيجة خاطئة. كل مبرمج يقابله يومياً، وهو جزء طبيعي من العمل.','total = price   # يستبدل بدل أن يجمع'],
+'Debugging':['تنقيح الأخطاء بحث منهجي عن سبب الخطأ: تتوقع القيمة، ثم تتبعها سطراً سطراً حتى ترى أين اختلف الواقع عن التوقع.','print(total)   # اطبع القيم لتراقبها'],
+'Syntax':['الصياغة قواعد كتابة اللغة: الأقواس والنقطتان والمسافات. الحاسوب صارم، فحرف ناقص يوقف البرنامج، تماماً كقواعد النحو في العربية.','if x > 5:    # النقطتان ضروريتان'],
+'Comment':['التعليق ملاحظة يكتبها المبرمج للبشر ويتجاهلها الحاسوب. يشرح لماذا كتبت الكود، وينفعك أنت بعد شهر.','# هذا تعليق\nprint("ظاهر")'],
+'Compiler':['المترجِم يحوّل برنامجك كله إلى لغة الآلة قبل التشغيل، ثم ينفّذ الناتج بسرعة. تستعمله لغات مثل C++ وRust.','كود → مترجم → ملف تنفيذي → تشغيل'],
+'Interpreter':['المفسّر ينفّذ الكود سطراً سطراً دون ترجمة مسبقة كاملة. أسهل في التجربة وأبطأ قليلاً. تستعمله بايثون وجافاسكربت.','كود → مفسر → تنفيذ فوري'],
+'Operator':['المعامِل رمز يجري عملية على قيم: حسابية مثل +، ومقارنة مثل >=، ومنطقية مثل and. سلوكه يتبع نوع القيم.','7 % 2    # الباقي = 1\n5 > 3    # True'],
+'Float':['العدد العشري رقم بفاصلة عشرية. يُستخدم للأسعار والقياسات. قد تظهر فيه فروق دقيقة صغيرة في الحاسوب، وهذا معروف.','price = 3.5'],
+'Index':['الفهرس رقم موضع العنصر في القائمة. يبدأ العدّ من 0 لأن الفهرس يقيس المسافة من البداية، فالأول مسافته صفر.','nums = [5, 8, 2]\nnums[1]   # 8'],
+'Call':['الاستدعاء تشغيل الدالة بكتابة اسمها وأقواس، مع إعطائها القيم. التعريف يكتب الوصفة، والاستدعاء يطبخها.','square(4)   # استدعاء'],
+'Syntax Error':['خطأ الصياغة كتابة تخالف قواعد اللغة، فيرفض الحاسوب تشغيل البرنامج أصلاً ويخبرك برقم السطر. غالباً قوس أو نقطتان ناقصة.','if x > 5     # ينقصها :'],
+'Logic Error':['الخطأ المنطقي أخطر لأن البرنامج يعمل بلا رسالة خطأ لكن نتيجته خاطئة. لا يكشفه إلا تتبعك للقيم ومقارنتها بتوقعك.','total = price     # صوابها total + price'],
+'Decomposition':['تقسيم المشكلة تفكيك مهمة كبيرة إلى أجزاء صغيرة تحلّ كلاً منها وحدها. هكذا يبني المبرمجون برامج ضخمة دون أن يضيعوا.','تطبيق مهام = إضافة + عرض + حذف']
+};
+function gloss(){
+ app.innerHTML=`<p><a href="#">← الرحلة</a></p><h1>قاموس المصطلحات</h1><p style="color:var(--mut)">المصطلح بالعربية والإنجليزية معاً، لأنك ستقابل الاثنين في كل مكان.</p><input id="q" placeholder="ابحث عن مصطلح" style="width:100%;margin-top:8px"><div class="g" id="gl"></div>`;
+ const r=()=>{const q=$('#q').value.trim().toLowerCase();$('#gl').innerHTML=G.filter(g=>!q||g.join(' ').toLowerCase().includes(q)).map(g=>{const x=GX[g[0]]||[];return `<details class="gd"><summary>${T(g[1],g[0])}<span>${g[2]}</span></summary>${x[0]?`<p>${x[0]}</p>`:''}${x[1]?`<pre>${esc(x[1])}</pre>`:''}</details>`}).join('')||'<p>لا نتائج. جرّب كلمة أقصر.</p>'};$('#q').oninput=r;r()}
+const RK=[[0,'مستكشف'],[60,'كاتب'],[130,'مهندس'],[200,'عالِم']];
+const rank=()=>{let r=RK[0][1];RK.forEach(x=>{if(S.pts>=x[0])r=x[1]});return r};
+const mascotOld=m=>`<svg class="mc" viewBox="0 0 120 134" role="img" aria-label="كُدّو"><g class="fl"><path d="M60 30V16" style="stroke:var(--gold);stroke-width:4;stroke-linecap:round"/><use class="pls" href="#gem" x="50" y="0" width="20" height="20"/><rect x="10" y="54" width="11" height="22" rx="4" style="fill:var(--gold)"/><rect x="99" y="54" width="11" height="22" rx="4" style="fill:var(--gold)"/><rect x="20" y="30" width="80" height="64" rx="24" style="fill:var(--card);stroke:var(--pri);stroke-width:4"/><g style="fill:none;stroke:var(--gold);stroke-width:2"><rect x="54" y="36" width="12" height="12"/><rect x="54" y="36" width="12" height="12" transform="rotate(45 60 42)"/></g><ellipse class="ey" cx="43" cy="66" rx="7" ry="9" style="fill:var(--pri)"/><ellipse class="ey" cx="77" cy="66" rx="7" ry="9" style="fill:var(--pri)"/><circle cx="45" cy="62" r="2.4" style="fill:var(--card)"/><circle cx="79" cy="62" r="2.4" style="fill:var(--card)"/>${m==='happy'?'<path d="M44 80Q60 100 76 80Z" style="fill:var(--pri)"/>':m==='sad'?'<path d="M48 88Q60 79 72 88" style="fill:none;stroke:var(--pri);stroke-width:4;stroke-linecap:round"/>':'<path d="M46 82Q60 92 74 82" style="fill:none;stroke:var(--pri);stroke-width:4;stroke-linecap:round"/>'}<rect x="40" y="98" width="40" height="28" rx="10" style="fill:var(--pri)"/><circle cx="60" cy="112" r="5" style="fill:var(--gold)"/></g></svg>`;
+function say(m,t){const c=document.querySelector('.coach');if(c)c.innerHTML=mascot(m)+'<div class="bub">'+t+'</div>'}
+let tt;const TP=['أهلاً! أنا كُدّو، سأرافقك في الرحلة.','الفهم أهم من الحفظ، جرّب قبل أن تقرأ.','اجمع الجواهر لتفتح المراحل الجديدة.','الخطأ جزء من التعلّم، لا تخف منه.'];
+function tips(){clearInterval(tt);let k=0;const f=()=>{const e=$('#tip');if(e){e.textContent=TP[k++%TP.length];e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}};f();tt=setInterval(f,4200)}
+function home(){
+ app.innerHTML=`<section class="hero"><div class="pat"></div>
+ <svg class="fg g1" viewBox="0 0 20 20" aria-hidden="true"><use href="#gem"/></svg><svg class="fg g2" viewBox="0 0 20 20" aria-hidden="true"><use href="#gem"/></svg><svg class="fg g3" viewBox="0 0 20 20" aria-hidden="true"><use href="#gem"/></svg>
+ <div class="coach big">${mascot('ok')}<div class="bub" id="tip"></div></div>
+ <h1 class="kufi">كودك</h1><span class="pix bl">PRESS START</span><p>تعلّم البرمجة بالعربية، خطوة بخطوة، حتى تفهم الفكرة قبل أن تحفظ الصياغة.</p><a class="btn go" href="#l-${nextL().id}">${S.pts?'تابع رحلتك':'ابدأ المغامرة'} ◂</a></section>
+ ${hud()}<div class="prog"><div class="rk">رتبتك: <b>${rank()}</b></div><div class="bar"><i style="width:${Math.min(100,Math.round(pp()/L.reduce((s,l)=>s+(l.ch?60:30),0)*100))}%"></i></div></div>
+ <h2>${PATHS.find(p=>p.l===L).n} <a href="#paths" class="chg">غيّر المسار</a></h2>
+ <div class="lessons">${L.map((l,i)=>{const o=isOpen(i),d=S.d[l.id]&&(l.ch?S.d[l.id].c:S.d[l.id].q);return o?`<a class="ls ${d?'done':''}" href="#l-${l.id}"><span class="ic"><span>${d?'✓':l.ic}</span></span><span><em class="lv">LV ${i+1}</em><b>${l.n} <small>${l.en}</small></b><small>${d?'أنجزته':'متاح الآن'}</small></span></a>`:`<div class="ls lock"><span class="ic"><span>🔒</span></span><span><em class="lv">LV ${i+1}</em><b>${l.n}</b><small>يُفتح عند ${need(i)} نقطة</small><a class="jmp" href="#jump-${l.id}">اجتز اختباراً للقفز إلى هنا</a></span></div>`}).join('')}</div>
+ <h2>قريباً</h2><div class="soon"><span>تحديات إضافية</span><span>ورش المشاريع</span><span>بقية المسارات</span></div>
+ <p style="margin-top:26px"><a class="btn alt" href="#glossary">افتح قاموس المصطلحات</a></p>`;tips()}
+function route(){const h=location.hash.slice(1),m=h.match(/^l-(\w+)$/);scrollTo(0,0);clearInterval(tt);app.classList.remove('in');void app.offsetWidth;app.classList.add('in');
+ if(h==='about')return about();if(h==='tools')return tools();const pm=h.match(/^path-(\w+)$/);if(pm){const P=PATHS.find(p=>p.id===pm[1]&&p.l);if(P){S.path=P.id;save()}location.hash='';return}
+ const pa=PATHS.find(p=>p.l&&p.l.some(x=>'l-'+x.id===h));if(pa){S.path=pa.id;save()}const cp=PATHS.find(p=>p.id===S.path&&p.l);if(h==='paths'||!cp)return chooser();L=cp.l;const jm=h.match(/^jump-(\w+)$/);if(jm){const i=L.findIndex(x=>x.id===jm[1]);if(i>0)return jump(i)}
+ if(m){const i=L.findIndex(x=>x.id===m[1]);if(i>-1&&isOpen(i))return lesson(i)}
+ if(h==='glossary')return gloss();home()}
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+let th=null;try{th=localStorage.getItem('codek-theme')}catch(e){}
+if(th)root.dataset.theme=th;
+const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+const paint=()=>{const d=cur()==='dark';$('#th').textContent=d?'☀':'☾';$('#th').title=d?'الوضع الفاتح':'الوضع الداكن'};
+$('#th').onclick=()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('codek-theme',n)}catch(e){};paint()};
+paint();
+addEventListener('hashchange',route);showPts();route();
+</script>
+</body>
+</html>
